@@ -3,16 +3,16 @@ import { Component, inject } from '@angular/core';
 import { CommonModule, AsyncPipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { PortfolioService } from '../../services/portfolio.service';
-import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 import { SectionHeadingComponent } from '../section-heading/section-heading.component';
-import { TechBadgeComponent } from '../tech-badge/tech-badge.component';
+import { TechIconComponent } from '../tech-icon/tech-icon.component';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 import { TranslateService } from '@ngx-translate/core';
 import { map, combineLatest } from 'rxjs';
 
 @Component({
     selector: 'app-skills',
     standalone: true,
-    imports: [CommonModule, AsyncPipe, TranslateModule, ScrollRevealDirective, SectionHeadingComponent, TechBadgeComponent],
+    imports: [CommonModule, AsyncPipe, TranslateModule, SectionHeadingComponent, TechIconComponent, ScrollRevealDirective],
     templateUrl: './skills.component.html',
     styleUrl: './skills.component.css'
 })
@@ -28,6 +28,10 @@ export class SkillsComponent {
             return `${count} ${metaTpl}`.replace('·', `· ${skills.length}`);
         })
     );
+
+    levelKey(level?: string): string {
+        return 'SKILLS.LEVEL.' + (level || 'beginner').toUpperCase();
+    }
 
     getLevelNum(level?: string): number {
         return level === 'advanced' ? 3 : level === 'intermediate' ? 2 : 1;

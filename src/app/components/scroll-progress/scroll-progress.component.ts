@@ -18,7 +18,7 @@ import { Component, HostListener, signal } from '@angular/core';
             background: var(--accent-gradient);
             width: 0;
             transition: width 80ms linear;
-            box-shadow: 0 0 8px var(--accent-primary-glow);
+            
         }
     `]
 })

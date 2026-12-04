@@ -1,8 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 
-import { LoadingComponent } from './components/loading/loading.component';
 import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { SkillsComponent } from './components/skills/skills.component';
@@ -19,7 +18,6 @@ import { BackToTopComponent } from './components/back-to-top/back-to-top.compone
     standalone: true,
     imports: [
         CommonModule,
-        LoadingComponent,
         HeaderComponent,
         HeroComponent,
         SkillsComponent,
@@ -35,7 +33,6 @@ import { BackToTopComponent } from './components/back-to-top/back-to-top.compone
 })
 export class AppComponent {
     private translate = inject(TranslateService);
-    loaded = signal(false);
 
     constructor() {
         this.translate.addLangs(['en', 'fr', 'de']);

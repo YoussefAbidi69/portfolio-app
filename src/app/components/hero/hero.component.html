@@ -1,94 +1,58 @@
-<section id="home" class="hero" appScrollReveal>
+<section id="home" class="hero">
     <div class="container hero-grid" *ngIf="profile$ | async as profile">
 
         <div class="hero-text">
-            <div class="availability" *ngIf="profile.available">
-                <span class="pulse">
-                    <span class="pulse-ring"></span>
-                    <span class="pulse-dot"></span>
-                </span>
-                <span>{{ 'HERO.BADGE' | translate }}</span>
-            </div>
+            <p class="greeting">{{ 'HERO.GREETING' | translate }}</p>
+            <h1 class="name">{{ profile.name }}</h1>
+            <p class="role">{{ 'HERO.TERMINAL.ROLE_VALUE' | translate }}</p>
 
-            <div class="cmd">{{ 'HERO.CMD' | translate }}</div>
+            <p class="lede">{{ 'HERO.DESCRIPTION' | translate }}</p>
 
-            <h1 class="hero-title">
-                {{ 'HERO.TITLE_LINE1' | translate }}<br>
-                <span class="gradient-text italic">{{ typedSubtitle() }}</span><span class="cursor-blink">_</span>
-            </h1>
-
-            <p class="hero-desc">{{ 'HERO.DESCRIPTION' | translate }}</p>
-
-            <div class="hero-cta">
-                <a href="#contact" class="btn btn-primary">
-                    {{ 'HERO.CTA_HIRE' | translate }}
-                    <span class="arrow">→</span>
-                </a>
+            <div class="actions">
+                <a href="#contact" class="btn btn-primary">{{ 'HERO.CTA_CONTACT' | translate }}</a>
                 <a [href]="profile.cvUrl" download class="btn btn-outline">
-                    <span class="arrow" style="color: var(--accent-primary);">↓</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/>
+                    </svg>
                     {{ 'HERO.CTA_CV' | translate }}
                 </a>
             </div>
 
-            <div class="hero-stats">
-                <div class="stat">
-                    <div class="stat-num gradient-text" [appCountUp]="(techCount$ | async) || 0" suffix="+">00+</div>
-                    <div class="stat-label">{{ 'HERO.STATS.TECHNOS' | translate }}</div>
-                </div>
-                <div class="stat-sep"></div>
-                <div class="stat">
-                    <div class="stat-num gradient-text" [appCountUp]="(projectsCount$ | async) || 0" suffix="+">00+</div>
-                    <div class="stat-label">{{ 'HERO.STATS.PROJECTS' | translate }}</div>
-                </div>
-                <div class="stat-sep"></div>
-                <div class="stat">
-                    <div class="stat-num gradient-text" [appCountUp]="(certificationsCount$ | async) || 0" suffix="+">00+</div>
-                    <div class="stat-label">{{ 'HERO.STATS.CERTS' | translate }}</div>
-                </div>
+            <div class="socials">
+                <a *ngIf="profile.social.github" [href]="profile.social.github" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                </a>
+                <a *ngIf="profile.social.linkedin" [href]="profile.social.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+                </a>
+                <a [href]="'mailto:' + profile.email" aria-label="Email">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                </a>
+                <span class="location">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    {{ profile.location }}
+                </span>
             </div>
         </div>
 
-        <div class="hero-terminal">
-            <div class="term-bar">
-                <div class="dots">
-                    <span class="d red"></span>
-                    <span class="d yellow"></span>
-                    <span class="d green"></span>
-                </div>
-                <div class="term-title">~/youssef — zsh</div>
-                <div style="width:36px"></div>
+        <div class="portrait">
+            <div class="portrait-frame">
+                <img src="assets/images/profile.jpeg" [alt]="profile.name" width="400" height="400">
             </div>
-            <div class="term-body">
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 0">
-                    <span class="prompt">➜</span> <span class="path">~</span> cat profile.yaml
+
+            <div class="float-card status-card" *ngIf="profile.available">
+                <span class="status-dot" aria-hidden="true"></span>
+                <div>
+                    <p class="fc-title">{{ 'HERO.AVAILABLE_TITLE' | translate }}</p>
+                    <p class="fc-sub">{{ 'HERO.AVAILABLE_SUB' | translate }}</p>
                 </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 1">
-                    <span class="key">{{ 'HERO.TERMINAL.NAME' | translate }}:</span> <span class="val">{{ profile.name }}</span>
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 2">
-                    <span class="key">{{ 'HERO.TERMINAL.ROLE' | translate }}:</span> <span class="val">{{ 'HERO.TERMINAL.ROLE_VALUE' | translate }}</span>
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 3">
-                    <span class="key">{{ 'HERO.TERMINAL.FOCUS' | translate }}:</span>
-                </div>
-                <div class="line indent tl-anim" [class.tl-visible]="terminalLineCount() > 4">
-                    - {{ 'HERO.TERMINAL.FOCUS_1' | translate }}
-                </div>
-                <div class="line indent tl-anim" [class.tl-visible]="terminalLineCount() > 5">
-                    - {{ 'HERO.TERMINAL.FOCUS_2' | translate }}
-                </div>
-                <div class="line indent tl-anim" [class.tl-visible]="terminalLineCount() > 6">
-                    - {{ 'HERO.TERMINAL.FOCUS_3' | translate }}
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 7">
-                    <span class="key">{{ 'HERO.TERMINAL.LOCATION' | translate }}:</span> <span class="val">{{ profile.location }}</span>
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 8">
-                    <span class="key">{{ 'HERO.TERMINAL.AVAILABILITY' | translate }}:</span> <span class="bool">{{ profile.available }}</span>
-                </div>
-                <div class="line">
-                    <span class="prompt">➜</span> <span class="path">~</span> <span class="caret"></span>
-                </div>
+            </div>
+
+            <div class="float-card stack-card" aria-hidden="true">
+                <app-tech-icon name="Kubernetes" [size]="34"></app-tech-icon>
+                <app-tech-icon name="Docker" [size]="34"></app-tech-icon>
+                <app-tech-icon name="Ansible" [size]="34"></app-tech-icon>
+                <app-tech-icon name="OpenStack" [size]="34"></app-tech-icon>
             </div>
         </div>
 

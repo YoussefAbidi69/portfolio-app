@@ -1,14 +1,12 @@
-<app-loading *ngIf="!loaded()" (done)="loaded.set(true)"></app-loading>
-
-<div class="app-content" [class.app-visible]="loaded()">
+<div class="app-content">
     <app-scroll-progress></app-scroll-progress>
     <app-header></app-header>
 
     <main>
         <app-hero></app-hero>
         <app-skills></app-skills>
-        <app-experience></app-experience>
         <app-projects></app-projects>
+        <app-experience></app-experience>
         <app-certifications></app-certifications>
         <app-contact></app-contact>
     </main>

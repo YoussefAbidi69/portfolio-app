@@ -30,7 +30,23 @@
             "FOCUS_3": "ai_driven_devops",
             "LOCATION": "location",
             "AVAILABILITY": "available"
-        }
+        },
+        "HEADLINE": "I build cloud platforms and the pipelines that ship to them.",
+        "STATUS": "Open to a final-year internship in cloud & DevOps",
+        "CTA_EMAIL": "Email me",
+        "DIAGRAM_TITLE": "How my GitOps platform ships a commit",
+        "PIPE": {
+            "COMMIT": "Push to Git",
+            "BUILD": "Build and test",
+            "IMAGE": "Build and push the image",
+            "SYNC": "Sync the Helm chart",
+            "RUN": "Running on Kubernetes"
+        },
+        "PODS": "pods healthy",
+        "GREETING": "Hi, I'm",
+        "AVAILABLE_TITLE": "Open to internship",
+        "AVAILABLE_SUB": "Final-year internship",
+        "CTA_CONTACT": "Contact me"
     },
     "PROFILE": {
         "ROLE": "Cloud & DevOps Engineer",
@@ -49,11 +65,18 @@
             "CICD": "CI/CD",
             "MONITORING": "Monitoring",
             "OS": "OS & scripting"
+        },
+        "INTRO": "The tools I use to build, ship and run software, from infrastructure to application code.",
+        "LEVEL": {
+            "ADVANCED": "Daily use",
+            "INTERMEDIATE": "Comfortable",
+            "BEGINNER": "Learning"
         }
     },
     "EXPERIENCE": {
         "NUM": "/03",
-        "TITLE": "Experience"
+        "TITLE": "Experience",
+        "INTRO": "Internships where I worked on real teams and real infrastructure."
     },
     "EXPERIENCES": {
         "ASE": {
@@ -68,23 +91,24 @@
             "PERIOD": "Jun — Aug 2026",
             "DESC": "Developed a cloud-native e-commerce platform using Azure services, with automated CI/CD pipelines, GitOps deployments, and comprehensive monitoring and alerting."
         }
-
     },
     "PROJECTS_SECTION": {
         "NUM": "/04",
         "TITLE": "Selected projects",
         "FILTER": {
-            "ALL": "all",
-            "CLOUD": "cloud",
-            "DEVOPS": "devops",
-            "WEB": "web",
-            "AI": "ai",
-            "OTHER": "other"
+            "ALL": "All",
+            "CLOUD": "Cloud",
+            "DEVOPS": "DevOps",
+            "WEB": "Web",
+            "AI": "AI",
+            "OTHER": "Other"
         },
         "CTA_CODE": "Code",
         "CTA_DEMO": "Demo",
         "FEATURED": "FEATURED",
-        "EMPTY": "No projects in this category yet."
+        "EMPTY": "No projects in this category yet.",
+        "MORE": "more",
+        "INTRO": "Each card shows how the project is put together, from code to running service."
     },
     "PROJECTS": {
         "PI_CLOUD": {
@@ -123,13 +147,19 @@
             "OBTAINED": "VERIFIED",
             "IN_PROGRESS": "IN PROGRESS",
             "PLANNED": "PLANNED"
+        },
+        "INTRO": "Exams I am preparing for next.",
+        "LABEL": {
+            "OBTAINED": "Certified",
+            "IN_PROGRESS": "Studying",
+            "PLANNED": "Planned"
         }
     },
     "CONTACT": {
         "NUM": "/06",
         "TITLE": "Let's work together",
         "TEXT": "I'm currently looking for a final-year internship in Cloud Computing / DevOps. If my profile interests you, feel free to reach out.",
-        "CTA_EMAIL": "Email",
+        "CTA_EMAIL": "Send me an email",
         "CTA_LINKEDIN": "LinkedIn",
         "CTA_GITHUB": "GitHub"
     },

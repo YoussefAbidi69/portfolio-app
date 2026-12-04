@@ -30,7 +30,23 @@
             "FOCUS_3": "ki_gestütztes_devops",
             "LOCATION": "Standort",
             "AVAILABILITY": "Verfügbar"
-        }
+        },
+        "HEADLINE": "Ich baue Cloud-Plattformen und die Pipelines, die darauf ausliefern.",
+        "STATUS": "Offen für ein Abschlusspraktikum in Cloud & DevOps",
+        "CTA_EMAIL": "E-Mail schreiben",
+        "DIAGRAM_TITLE": "Wie meine GitOps-Plattform einen Commit ausliefert",
+        "PIPE": {
+            "COMMIT": "Push nach Git",
+            "BUILD": "Build und Tests",
+            "IMAGE": "Image bauen und pushen",
+            "SYNC": "Helm-Chart synchronisieren",
+            "RUN": "Läuft auf Kubernetes"
+        },
+        "PODS": "Pods gesund",
+        "GREETING": "Hallo, ich bin",
+        "AVAILABLE_TITLE": "Offen für ein Praktikum",
+        "AVAILABLE_SUB": "Abschlusspraktikum",
+        "CTA_CONTACT": "Kontakt aufnehmen"
     },
     "PROFILE": {
         "ROLE": "Cloud & DevOps Engineer",
@@ -47,11 +63,18 @@
             "CICD": "CI/CD",
             "MONITORING": "Monitoring",
             "OS": "OS & Scripting"
+        },
+        "INTRO": "Die Werkzeuge, mit denen ich Software baue, ausliefere und betreibe, von der Infrastruktur bis zum Anwendungscode.",
+        "LEVEL": {
+            "ADVANCED": "Täglich im Einsatz",
+            "INTERMEDIATE": "Sicher",
+            "BEGINNER": "Am Lernen"
         }
     },
     "EXPERIENCE": {
         "NUM": "/03",
-        "TITLE": "Erfahrung"
+        "TITLE": "Erfahrung",
+        "INTRO": "Praktika in echten Teams mit echter Infrastruktur."
     },
     "EXPERIENCES": {
         "ASE": {
@@ -71,17 +94,19 @@
         "NUM": "/04",
         "TITLE": "Ausgewählte Projekte",
         "FILTER": {
-            "ALL": "alle",
-            "CLOUD": "cloud",
-            "DEVOPS": "devops",
-            "WEB": "web",
-            "AI": "ki",
-            "OTHER": "andere"
+            "ALL": "Alle",
+            "CLOUD": "Cloud",
+            "DEVOPS": "DevOps",
+            "WEB": "Web",
+            "AI": "KI",
+            "OTHER": "Andere"
         },
         "CTA_CODE": "Code",
         "CTA_DEMO": "Demo",
         "FEATURED": "HIGHLIGHT",
-        "EMPTY": "Noch keine Projekte in dieser Kategorie."
+        "EMPTY": "Noch keine Projekte in dieser Kategorie.",
+        "MORE": "weitere",
+        "INTRO": "Jede Karte zeigt den Aufbau des Projekts, vom Code bis zum laufenden Dienst."
     },
     "PROJECTS": {
         "GAMEMASTER": {
@@ -112,13 +137,19 @@
             "OBTAINED": "BESTÄTIGT",
             "IN_PROGRESS": "IN ARBEIT",
             "PLANNED": "GEPLANT"
+        },
+        "INTRO": "Prüfungen, auf die ich mich vorbereite.",
+        "LABEL": {
+            "OBTAINED": "Zertifiziert",
+            "IN_PROGRESS": "In Vorbereitung",
+            "PLANNED": "Geplant"
         }
     },
     "CONTACT": {
         "NUM": "/06",
         "TITLE": "Zusammenarbeit",
         "TEXT": "Ich suche derzeit ein Abschlusspraktikum in Cloud Computing / DevOps. Bei Interesse freue ich mich über eine Nachricht.",
-        "CTA_EMAIL": "E-Mail",
+        "CTA_EMAIL": "E-Mail schreiben",
         "CTA_LINKEDIN": "LinkedIn",
         "CTA_GITHUB": "GitHub"
     },

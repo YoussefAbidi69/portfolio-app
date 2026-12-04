@@ -30,7 +30,23 @@
             "FOCUS_3": "devops_ia",
             "LOCATION": "localisation",
             "AVAILABILITY": "disponible"
-        }
+        },
+        "HEADLINE": "Je construis des plateformes cloud et les pipelines qui les alimentent.",
+        "STATUS": "Disponible pour un stage de fin d’études en Cloud & DevOps",
+        "CTA_EMAIL": "M’écrire",
+        "DIAGRAM_TITLE": "Comment ma plateforme GitOps déploie un commit",
+        "PIPE": {
+            "COMMIT": "Push sur Git",
+            "BUILD": "Build et tests",
+            "IMAGE": "Construction et push de l’image",
+            "SYNC": "Synchronisation du chart Helm",
+            "RUN": "En production sur Kubernetes"
+        },
+        "PODS": "pods opérationnels",
+        "GREETING": "Bonjour, je suis",
+        "AVAILABLE_TITLE": "Disponible pour un stage",
+        "AVAILABLE_SUB": "Stage de fin d’études",
+        "CTA_CONTACT": "Me contacter"
     },
     "PROFILE": {
         "ROLE": "Ingénieur Cloud & DevOps",
@@ -49,11 +65,18 @@
             "CICD": "CI/CD",
             "MONITORING": "Monitoring",
             "OS": "OS & scripting"
+        },
+        "INTRO": "Les outils que j’utilise pour construire, livrer et exploiter des logiciels, de l’infrastructure au code applicatif.",
+        "LEVEL": {
+            "ADVANCED": "Usage quotidien",
+            "INTERMEDIATE": "À l’aise",
+            "BEGINNER": "En apprentissage"
         }
     },
     "EXPERIENCE": {
         "NUM": "/03",
-        "TITLE": "Expérience"
+        "TITLE": "Expérience",
+        "INTRO": "Des stages au sein de vraies équipes, sur de vraies infrastructures."
     },
     "EXPERIENCES": {
         "ASE": {
@@ -73,17 +96,19 @@
         "NUM": "/04",
         "TITLE": "Projets sélectionnés",
         "FILTER": {
-            "ALL": "tous",
-            "CLOUD": "cloud",
-            "DEVOPS": "devops",
-            "WEB": "web",
-            "AI": "ia",
-            "OTHER": "autre"
+            "ALL": "Tous",
+            "CLOUD": "Cloud",
+            "DEVOPS": "DevOps",
+            "WEB": "Web",
+            "AI": "IA",
+            "OTHER": "Autre"
         },
         "CTA_CODE": "Code",
         "CTA_DEMO": "Démo",
         "FEATURED": "PHARE",
-        "EMPTY": "Aucun projet dans cette catégorie."
+        "EMPTY": "Aucun projet dans cette catégorie.",
+        "MORE": "autres",
+        "INTRO": "Chaque carte montre l’architecture du projet, du code jusqu’au service en production."
     },
     "PROJECTS": {
         "PI_CLOUD": {
@@ -122,13 +147,19 @@
             "OBTAINED": "OBTENU",
             "IN_PROGRESS": "EN COURS",
             "PLANNED": "PLANIFIÉ"
+        },
+        "INTRO": "Les examens que je prépare.",
+        "LABEL": {
+            "OBTAINED": "Obtenue",
+            "IN_PROGRESS": "En préparation",
+            "PLANNED": "Prévue"
         }
     },
     "CONTACT": {
         "NUM": "/06",
         "TITLE": "Travaillons ensemble",
         "TEXT": "Je recherche actuellement un stage de fin d'études en Cloud Computing / DevOps. Si mon profil vous intéresse, n'hésitez pas à me contacter.",
-        "CTA_EMAIL": "Email",
+        "CTA_EMAIL": "M’envoyer un e-mail",
         "CTA_LINKEDIN": "LinkedIn",
         "CTA_GITHUB": "GitHub"
     },

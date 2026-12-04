@@ -49,7 +49,7 @@ interface BootLine {
     .loader-wrap {
         position: fixed;
         inset: 0;
-        background: #060912;
+        background: var(--bg-base, #09090B);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -61,8 +61,8 @@ interface BootLine {
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(rgba(34,211,238,0.035) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(34,211,238,0.035) 1px, transparent 1px);
+            linear-gradient(var(--grid-line-color) 1px, transparent 1px),
+            linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px);
         background-size: 50px 50px;
         mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
         -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
@@ -74,14 +74,14 @@ interface BootLine {
     }
     .loader-terminal {
         width: min(580px, 90vw);
-        background: rgba(15,22,41,0.85);
+        background: var(--bg-surface, #111113);
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
-        border: 0.5px solid rgba(255,255,255,0.1);
+        border: 1px solid var(--border-default);
         border-radius: 16px;
         overflow: hidden;
         box-shadow:
-            0 0 80px -20px rgba(34,211,238,0.35),
+            0 0 0 0 transparent,
             0 20px 60px -10px rgba(0,0,0,0.5);
         animation: terminal-in 0.5s cubic-bezier(0.22,1,0.36,1) both;
     }
@@ -93,8 +93,8 @@ interface BootLine {
         display: flex;
         align-items: center;
         padding: 10px 14px;
-        border-bottom: 0.5px solid rgba(255,255,255,0.06);
-        background: rgba(255,255,255,0.02);
+        border-bottom: 1px solid var(--border-subtle);
+        background: transparent;
     }
     .loader-dots { display: flex; gap: 6px; }
     .d { width: 11px; height: 11px; border-radius: 50%; }
@@ -104,13 +104,13 @@ interface BootLine {
     .loader-title {
         flex: 1;
         text-align: center;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: var(--font-mono);
         font-size: 0.7rem;
-        color: #64748B;
+        color: var(--text-faint);
     }
     .loader-body {
         padding: 20px 24px;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: var(--font-mono);
         font-size: 0.8rem;
         line-height: 2;
         min-height: 240px;
@@ -124,31 +124,31 @@ interface BootLine {
         from { opacity: 0; transform: translateX(-8px); }
         to   { opacity: 1; transform: translateX(0); }
     }
-    .line-prefix { color: #64748B; min-width: 72px; }
-    .type-muted   .line-text { color: #94A3B8; }
-    .type-cyan    .line-text { color: #22D3EE; }
-    .type-green   .line-text { color: #34D399; }
-    .type-violet  .line-text { color: #A78BFA; }
-    .type-warning .line-text { color: #FBBF24; }
+    .line-prefix { color: var(--text-faint); min-width: 72px; }
+    .type-muted   .line-text { color: var(--text-muted); }
+    .type-cyan    .line-text { color: var(--accent-primary); }
+    .type-green   .line-text { color: var(--status-success); }
+    .type-violet  .line-text { color: var(--text-secondary); }
+    .type-warning .line-text { color: var(--status-warning); }
     .cursor-line {
         display: flex;
         align-items: center;
         gap: 8px;
         margin-top: 2px;
     }
-    .prompt { color: #34D399; }
+    .prompt { color: var(--status-success); }
     .caret {
         display: inline-block;
         width: 8px;
         height: 14px;
-        background: #22D3EE;
+        background: var(--accent-primary);
         vertical-align: middle;
         animation: blink 1.1s step-end infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
     .loader-footer {
         padding: 12px 24px 16px;
-        border-top: 0.5px solid rgba(255,255,255,0.06);
+        border-top: 1px solid var(--border-subtle);
         display: flex;
         align-items: center;
         gap: 12px;
@@ -156,20 +156,20 @@ interface BootLine {
     .progress-track {
         flex: 1;
         height: 3px;
-        background: rgba(255,255,255,0.06);
+        background: var(--border-subtle);
         border-radius: 999px;
         overflow: hidden;
     }
     .progress-fill {
         height: 100%;
-        background: linear-gradient(90deg, #22D3EE, #A78BFA);
+        background: linear-gradient(90deg, var(--accent-primary), var(--text-secondary));
         border-radius: 999px;
         transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
     }
     .progress-label {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: var(--font-mono);
         font-size: 0.65rem;
-        color: #64748B;
+        color: var(--text-faint);
         min-width: 32px;
         text-align: right;
     }
@@ -180,13 +180,13 @@ export class LoadingComponent implements OnInit {
 
     private readonly bootSequence: (BootLine & { delay: number })[] = [
         { text: 'Initializing portfolio kernel v2.0.0...', type: 'muted', delay: 0 },
-        { text: 'Loading modules: [cloud] [devops] [backend]', type: 'muted', delay: 380 },
-        { text: 'Mounting filesystems...                  OK', type: 'cyan', prefix: '[  0.2s]', delay: 760 },
-        { text: 'Starting Angular@18 runtime...           OK', type: 'cyan', prefix: '[  0.4s]', delay: 1080 },
-        { text: 'Deploying stack: Kubernetes · Docker · OpenStack', type: 'violet', prefix: '[  0.7s]', delay: 1400 },
-        { text: 'Loading profile: Youssef Abidi...        OK', type: 'green', prefix: '[  0.9s]', delay: 1720 },
-        { text: 'All systems operational.                 OK', type: 'green', prefix: '[  1.1s]', delay: 2040 },
-        { text: 'Welcome to youssef.dev', type: 'violet', delay: 2360 },
+        { text: 'Loading modules: [cloud] [devops] [backend]', type: 'muted', delay: 200 },
+        { text: 'Mounting filesystems...                  OK', type: 'cyan', prefix: '[  0.2s]', delay: 400 },
+        { text: 'Starting Angular@18 runtime...           OK', type: 'cyan', prefix: '[  0.4s]', delay: 580 },
+        { text: 'Deploying stack: Kubernetes · Docker · OpenStack', type: 'violet', prefix: '[  0.7s]', delay: 760 },
+        { text: 'Loading profile: Youssef Abidi...        OK', type: 'green', prefix: '[  0.9s]', delay: 940 },
+        { text: 'All systems operational.                 OK', type: 'green', prefix: '[  1.1s]', delay: 1120 },
+        { text: 'Welcome to youssef.dev', type: 'violet', delay: 1300 },
     ];
 
     visibleLines = signal<(BootLine & { delay: number })[]>([]);
@@ -207,7 +207,7 @@ export class LoadingComponent implements OnInit {
                     setTimeout(() => {
                         this.hiding.set(true);
                         setTimeout(() => this.done.emit(), 700);
-                    }, 650);
+                    }, 350);
                 }
             }, line.delay);
         });

@@ -36,7 +36,7 @@ export class CountUpDirective implements OnChanges, OnDestroy {
             const p = Math.min((now - start) / this.duration, 1);
             const eased = 1 - Math.pow(1 - p, 3);
             const val = Math.round(eased * this.target);
-            this.el.nativeElement.textContent = String(val).padStart(2, '0') + this.suffix;
+            this.el.nativeElement.textContent = String(val) + this.suffix;
             if (p < 1) this.raf = requestAnimationFrame(tick);
         };
         this.raf = requestAnimationFrame(tick);

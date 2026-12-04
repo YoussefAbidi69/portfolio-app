@@ -36,7 +36,7 @@ import { TranslateService } from '@ngx-translate/core';
             transition: color 0.2s;
         }
         .lang-btn:hover { color: var(--text-primary); }
-        .lang-btn.active { color: var(--accent-primary); }
+        .lang-btn.active { color: var(--text-primary); background: var(--border-subtle); border-radius: 4px; }
     `]
 })
 export class LanguageSwitcherComponent {

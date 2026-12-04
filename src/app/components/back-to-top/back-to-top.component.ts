@@ -16,11 +16,11 @@ import { Component, HostListener, signal } from '@angular/core';
             position: fixed;
             bottom: 24px; right: 24px;
             width: 42px; height: 42px;
-            border-radius: 50%;
+            border-radius: var(--radius-md);
             background: var(--bg-glass-strong);
             backdrop-filter: blur(10px);
-            border: 0.5px solid var(--border-default);
-            color: var(--accent-primary);
+            border: 1px solid var(--border-default);
+            color: var(--text-muted);
             cursor: pointer;
             opacity: 0;
             transform: translateY(20px);
@@ -33,8 +33,8 @@ import { Component, HostListener, signal } from '@angular/core';
             transform: translateY(0);
         }
         .fab:hover {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 20px var(--accent-primary-glow);
+            border-color: var(--text-muted);
+            color: var(--text-primary);
         }
     `]
 })

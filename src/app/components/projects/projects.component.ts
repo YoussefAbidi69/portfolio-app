@@ -3,10 +3,10 @@ import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { PortfolioService } from '../../services/portfolio.service';
-import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
-import { TiltDirective } from '../../directives/tilt.directive';
 import { SectionHeadingComponent } from '../section-heading/section-heading.component';
+import { TechIconComponent } from '../tech-icon/tech-icon.component';
 import { TechBadgeComponent } from '../tech-badge/tech-badge.component';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 import { Project } from '../../models/portfolio.models';
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -15,7 +15,7 @@ type Filter = 'all' | 'cloud' | 'devops' | 'web' | 'ai' | 'other';
 @Component({
     selector: 'app-projects',
     standalone: true,
-    imports: [CommonModule, TranslateModule, ScrollRevealDirective, TiltDirective, SectionHeadingComponent, TechBadgeComponent],
+    imports: [CommonModule, TranslateModule, SectionHeadingComponent, TechIconComponent, TechBadgeComponent, ScrollRevealDirective],
     templateUrl: './projects.component.html',
     styleUrl: './projects.component.css'
 })
@@ -40,6 +40,20 @@ export class ProjectsComponent {
         const f = this.active();
         return f === 'all' ? list : list.filter(p => p.category === f);
     });
+
+    /** Left-to-right architecture of each project: how code becomes a running service. */
+    private readonly flows: Record<string, string[]> = {
+        'pi-cloud':               ['OpenStack', 'Ansible', 'Kubernetes', 'Spring Boot', 'Angular'],
+        'devops_gitops_platform': ['Jenkins', 'Kaniko', 'Helm', 'Argo CD', 'Kubernetes'],
+        'ecommerce_gitops_azure': ['GitLab CI', 'Argo CD', 'Kubernetes', 'Kafka', 'PostgreSQL'],
+        'ase-visitor':            ['Angular', 'Spring Boot', 'MySQL'],
+        'gamemasterfx':           ['JavaFX', 'Symfony 6', 'MySQL'],
+        'qt-factory':             ['Qt', 'C++', 'Arduino']
+    };
+
+    flowFor(p: Project): string[] {
+        return this.flows[p.id] || p.stack.slice(0, 4);
+    }
 
     setFilter(f: Filter): void {
         this.active.set(f);
