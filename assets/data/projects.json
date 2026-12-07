@@ -4,7 +4,14 @@
     "title": "PROJECTS.PI_CLOUD.TITLE",
     "description": "PROJECTS.PI_CLOUD.DESC",
     "category": "cloud",
-    "stack": ["OpenStack", "Kubernetes", "Ansible", "Docker", "Spring Boot", "Angular"],
+    "stack": [
+      "OpenStack",
+      "Kubernetes",
+      "Ansible",
+      "Docker",
+      "Spring Boot",
+      "Angular"
+    ],
     "links": {
       "github": "https://github.com/YoussefAbidi69"
     },
@@ -36,7 +43,7 @@
     "featured": true,
     "date": "2026-06"
   },
-    {
+  {
     "id": "ecommerce_gitops_azure",
     "title": "PROJECTS.ECOMMERCE_GITOPS_AZURE.TITLE",
     "description": "PROJECTS.ECOMMERCE_GITOPS_AZURE.DESC",
@@ -64,7 +71,7 @@
       "Alertmanager"
     ],
     "links": {
-      "github": ""
+      "github": "https://github.com/YoussefAbidi69/gitops-ecommerce"
     },
     "featured": true,
     "date": "2025-08"
@@ -74,7 +81,12 @@
     "title": "PROJECTS.ASE_VISITOR.TITLE",
     "description": "PROJECTS.ASE_VISITOR.DESC",
     "category": "web",
-    "stack": ["Angular", "Spring Boot", "MySQL", "Git"],
+    "stack": [
+      "Angular",
+      "Spring Boot",
+      "MySQL",
+      "Git"
+    ],
     "links": {
       "github": "https://github.com/YoussefAbidi69/ASE_stage"
     },
@@ -86,7 +98,12 @@
     "title": "PROJECTS.GAMEMASTER.TITLE",
     "description": "PROJECTS.GAMEMASTER.DESC",
     "category": "web",
-    "stack": ["Symfony 6", "JavaFX", "MySQL", "JavaScript"],
+    "stack": [
+      "Symfony 6",
+      "JavaFX",
+      "MySQL",
+      "JavaScript"
+    ],
     "links": {
       "github": "https://github.com/YoussefAbidi69/GameMasterFX"
     },
@@ -98,7 +115,11 @@
     "title": "PROJECTS.QT.TITLE",
     "description": "PROJECTS.QT.DESC",
     "category": "other",
-    "stack": ["C++", "Qt", "Arduino"],
+    "stack": [
+      "C++",
+      "Qt",
+      "Arduino"
+    ],
     "links": {
       "github": "https://github.com/YoussefAbidi69/Integraation_QT"
     },

@@ -5,7 +5,12 @@
         "EXPERIENCE": "Parcours",
         "PROJECTS": "Projets",
         "CERTIFICATIONS": "Certifications",
-        "CONTACT": "Contact"
+        "CONTACT": "Contact",
+        "SKIP": "Aller au contenu",
+        "THEME_LIGHT": "Passer au thème clair",
+        "THEME_DARK": "Passer au thème sombre",
+        "MENU_OPEN": "Ouvrir le menu",
+        "MENU_CLOSE": "Fermer le menu"
     },
     "HERO": {
         "BADGE": "OUVERT AUX OPPORTUNITÉS",
@@ -18,7 +23,8 @@
         "STATS": {
             "TECHNOS": "Technologies",
             "PROJECTS": "Projets",
-            "CERTS": "Certifications"
+            "CERTS": "Certifications",
+            "INTERNSHIPS": "Stages"
         },
         "TERMINAL": {
             "NAME": "nom",
@@ -30,7 +36,30 @@
             "FOCUS_3": "devops_ia",
             "LOCATION": "localisation",
             "AVAILABILITY": "disponible"
-        }
+        },
+        "HEADLINE": "Je construis des plateformes cloud et les pipelines qui les alimentent.",
+        "STATUS": "Disponible pour un stage de fin d’études en Cloud & DevOps",
+        "CTA_EMAIL": "M’écrire",
+        "DIAGRAM_TITLE": "Comment ma plateforme GitOps déploie un commit",
+        "PIPE": {
+            "COMMIT": "Push sur Git",
+            "BUILD": "Build et tests",
+            "IMAGE": "Construction et push de l’image",
+            "SYNC": "Synchronisation du chart Helm",
+            "RUN": "En production sur Kubernetes"
+        },
+        "PODS": "pods opérationnels",
+        "GREETING": "Bonjour, je suis",
+        "AVAILABLE_TITLE": "Disponible pour un stage PFE",
+        "AVAILABLE_SUB": "Équipe cloud, DevOps ou plateforme",
+        "CTA_CONTACT": "Me contacter",
+        "NOTICE": "À la recherche d’un stage PFE dans une équipe cloud, DevOps ou plateforme",
+        "ROLE_LINE": "Élève ingénieur Cloud et DevOps à ESPRIT, Tunis",
+        "LEAD": "Je construis des chaînes GitOps : un git push passe par la CI et Argo CD jusqu’à Kubernetes, sous l’œil de Prometheus et Grafana. Deux stages, le dernier sur Azure.",
+        "CTA_PROJECTS": "Voir les projets",
+        "WINDOW_ALT": "Exécution Jenkins de gitops-demo-app : checkout, build Kaniko, push sur Docker Hub, mise à jour des values Helm, commit GitOps, déploiement sur Kind, puis Argo CD indique Synced et Healthy.",
+        "PLAY": "Relancer le pipeline",
+        "PAUSE": "Mettre le pipeline en pause"
     },
     "PROFILE": {
         "ROLE": "Ingénieur Cloud & DevOps",
@@ -38,22 +67,30 @@
     },
     "SKILLS": {
         "NUM": "/02",
-        "TITLE": "Stack technique",
+        "TITLE": "Stack",
         "META": "technologies · catégories",
         "CATEGORIES": {
-            "CLOUD": "Cloud platforms",
-            "IAC": "IaC & automation",
-            "CONTAINERS": "Conteneurs",
+            "CLOUD": "Cloud et infrastructure",
+            "DEVOPS": "DevOps",
             "BACKEND": "Backend",
-            "FRONTEND": "Frontend",
-            "CICD": "CI/CD",
-            "MONITORING": "Monitoring",
-            "OS": "OS & scripting"
+            "FRONTEND": "Frontend"
+        },
+        "INTRO": "Les outils derrière les projets ci-dessus, en quatre groupes.",
+        "LEVEL": {
+            "ADVANCED": "Usage quotidien",
+            "INTERMEDIATE": "À l’aise",
+            "BEGINNER": "En apprentissage"
         }
     },
     "EXPERIENCE": {
         "NUM": "/03",
-        "TITLE": "Expérience"
+        "TITLE": "Expérience",
+        "INTRO": "Deux stages : développement web chez ASE, puis DevOps et cloud chez Excellia.",
+        "TYPE": "Stage",
+        "CURRENT": "En cours",
+        "STACK": "Outils utilisés",
+        "CASE": "Lire l’étude de cas",
+        "PREPARING": "En préparation"
     },
     "EXPERIENCES": {
         "ASE": {
@@ -64,43 +101,67 @@
         },
         "EXCELLIA": {
             "ROLE": "Stagiaire en cloud engineering",
-            "COMPANY": "Excellia — Ingénierie des systèmes autonomes",
+            "COMPANY": "Excellia",
             "PERIOD": "Oct. 2026 — Fév. 2027",
             "DESC": "Développement d'une plateforme cloud native avec Kubernetes, Azure et Docker."
         }
     },
     "PROJECTS_SECTION": {
         "NUM": "/04",
-        "TITLE": "Projets sélectionnés",
+        "TITLE": "Projets",
         "FILTER": {
-            "ALL": "tous",
-            "CLOUD": "cloud",
-            "DEVOPS": "devops",
-            "WEB": "web",
-            "AI": "ia",
-            "OTHER": "autre"
+            "ALL": "Tous",
+            "CLOUD": "Cloud",
+            "DEVOPS": "DevOps",
+            "WEB": "Web",
+            "AI": "IA",
+            "OTHER": "Autre"
         },
         "CTA_CODE": "Code",
         "CTA_DEMO": "Démo",
         "FEATURED": "PHARE",
-        "EMPTY": "Aucun projet dans cette catégorie."
+        "EMPTY": "Aucun projet dans cette catégorie.",
+        "MORE": "autres",
+        "INTRO": "Six projets, dont trois en GitOps sur Kubernetes. Choisissez-en un pour voir comment il est construit.",
+        "CASE_PROBLEM": "Problème",
+        "CASE_BUILT": "Ce que j’ai construit",
+        "CASE_RESULT": "Résultat",
+        "CASE_STACK": "Stack",
+        "CASE_CODE": "Code sur GitHub",
+        "CASE_LIST": "Liste des projets",
+        "CASE_PAUSE": "Mettre le schéma en pause",
+        "CASE_PLAY": "Relancer le schéma",
+        "FILTER_LABEL": "Filtrer les projets par type",
+        "FLOW_LABEL": "Architecture, du code au service en production"
     },
     "PROJECTS": {
         "PI_CLOUD": {
             "TITLE": "PI Cloud — Plateforme cloud privée",
-            "DESC": "Déploiement complet d'un cloud privé : IaaS avec OpenStack, automatisation Ansible, orchestration Kubernetes et application full-stack (TrustedWork) avec Spring Boot + Angular et intégration IA."
+            "DESC": "Déploiement complet d'un cloud privé : IaaS avec OpenStack, automatisation Ansible, orchestration Kubernetes et application full-stack (TrustedWork) avec Spring Boot + Angular et intégration IA.",
+            "PROBLEM": "Faire tourner une application complète sur un cloud privé installé par nous-mêmes, plutôt que chez un fournisseur public.",
+            "BUILT": "Un IaaS OpenStack installé avec Ansible, un cluster Kubernetes par-dessus, et TrustedWork, une application Spring Boot et Angular avec une fonction d’IA, déployée en conteneurs Docker.",
+            "RESULT": "TrustedWork tourne de bout en bout sur une infrastructure installée et automatisée par l’équipe, des machines virtuelles aux conteneurs."
         },
         "ASE_VISITOR": {
             "TITLE": "Gestion des visiteurs",
-            "DESC": "Application web autonome de gestion des visiteurs : lecteurs code-barres & RFID, traçabilité numérique, reporting PDF/CSV et dashboard d'administration."
+            "DESC": "Application web autonome de gestion des visiteurs : lecteurs code-barres & RFID, traçabilité numérique, reporting PDF/CSV et dashboard d'administration.",
+            "PROBLEM": "ASE devait enregistrer et tracer ses visiteurs numériquement, avec des rapports pour l’administration.",
+            "BUILT": "Une application Angular et Spring Boot sur MySQL qui lit codes-barres et badges RFID à l’arrivée, garde la trace de chaque visite et exporte des rapports PDF et CSV depuis un tableau de bord admin.",
+            "RESULT": "Livrée pendant mon stage comme plateforme fonctionnelle : enregistrement par badge, historique des visites et rapports exportables."
         },
         "GAMEMASTER": {
             "TITLE": "GameMasterFX — Plateforme E-sport",
-            "DESC": "Application web et desktop complète pour la gestion d'un service d'E-sport : tournois, joueurs, statistiques."
+            "DESC": "Application web et desktop complète pour la gestion d'un service d'E-sport : tournois, joueurs, statistiques.",
+            "PROBLEM": "Les organisateurs d’événements e-sport avaient besoin d’un seul outil pour gérer tournois, équipes et joueurs.",
+            "BUILT": "Une application web Symfony 6 et une application bureau JavaFX sur une même base MySQL, pour les tournois, les joueurs et leurs statistiques.",
+            "RESULT": "Les applications web et bureau travaillent sur les mêmes données : un organisateur peut utiliser l’une ou l’autre."
         },
         "QT": {
             "TITLE": "Gestionnaire d'usine Qt",
-            "DESC": "Application Qt dédiée à la gestion d'usines avec une maquette interactive et intégration Arduino."
+            "DESC": "Application Qt dédiée à la gestion d'usines avec une maquette interactive et intégration Arduino.",
+            "PROBLEM": "Gérer une usine depuis un outil bureau relié à du vrai matériel, pas seulement à une base de données.",
+            "BUILT": "Une application Qt et C++ avec une maquette interactive de l’usine, reliée à une carte Arduino.",
+            "RESULT": "L’application et la carte Arduino fonctionnent ensemble dans une même démo, de l’écran au matériel."
         },
         "WEBAPP": {
             "TITLE": "Application web de gestion",
@@ -108,11 +169,17 @@
         },
         "DEVOPS_GITOPS": {
             "TITLE": "Plateforme DevOps et GitOps inspirée de l'environnement de production",
-            "DESC": "Conception et mise en œuvre d'une plateforme DevOps & GitOps de bout en bout comprenant une intégration continue et un déploiement continu (CI/CD) automatisés avec Jenkins et Kaniko, des déploiements GitOps avec Argo CD, l'orchestration Kubernetes à l'aide de Kind et Helm, NGINX Ingress, la surveillance via Prometheus et Grafana, ainsi que des notifications par e-mail via Alertmanager. Chaque push Git déclenche automatiquement la compilation, le déploiement, la surveillance et la mise à jour de l'application grâce à un pipeline entièrement automatisé.Traduit avec DeepL.com (version gratuite) ."
+            "DESC": "Conception et mise en œuvre d'une plateforme DevOps & GitOps de bout en bout comprenant une intégration continue et un déploiement continu (CI/CD) automatisés avec Jenkins et Kaniko, des déploiements GitOps avec Argo CD, l'orchestration Kubernetes à l'aide de Kind et Helm, NGINX Ingress, la surveillance via Prometheus et Grafana, ainsi que des notifications par e-mail via Alertmanager. Chaque push Git déclenche automatiquement la compilation, le déploiement, la surveillance et la mise à jour de l'application grâce à un pipeline entièrement automatisé.Traduit avec DeepL.com (version gratuite) .",
+            "PROBLEM": "Livrer un changement voulait dire builder, pousser et déployer à la main, sans voir ce qui tournait dans le cluster.",
+            "BUILT": "Un pipeline Jenkins exécuté comme agent Kubernetes sur un cluster Kind. Kaniko construit l’image sans Docker-in-Docker, la pousse sur Docker Hub et met à jour le tag dans les values Helm d’un dépôt GitOps. Argo CD synchronise le cluster derrière NGINX Ingress ; Prometheus, Grafana et Alertmanager le surveillent.",
+            "RESULT": "Un git push arrive dans le cluster sans étape manuelle, et Alertmanager envoie un e-mail quand quelque chose casse. Toute la plateforme se reconstruit en local depuis le dépôt."
         },
         "ECOMMERCE_GITOPS_AZURE": {
             "TITLE": "E-commerce DevOps & GitOps sur Azure",
-            "DESC": "Développement d'une plateforme e-commerce native du cloud en utilisant les services Azure, avec des pipelines CI/CD automatisés, des déploiements GitOps et une surveillance et alerte complètes."
+            "DESC": "Développement d'une plateforme e-commerce native du cloud en utilisant les services Azure, avec des pipelines CI/CD automatisés, des déploiements GitOps et une surveillance et alerte complètes.",
+            "PROBLEM": "Huit microservices, PostgreSQL, MongoDB et Kafka devaient démarrer dans le bon ordre, et chaque kubectl apply manuel s’écartait de ce qui était dans git.",
+            "BUILT": "Un dépôt GitOps lu par Argo CD en App of Apps : platform, data et app en sync waves. CloudNativePG avec PgBouncer, Kafka via Strimzi, MongoDB, Traefik et cert-manager sur un cluster kubeadm sur Azure. GitLab CI construit chaque image, la pousse et met à jour son tag avec Kustomize.",
+            "RESULT": "Chaque commit sur main est réconcilié automatiquement dans le cluster. Data et app se réparent seules et suppriment ce qui a été retiré ; les namespaces et StorageClasses ne sont jamais supprimés par accident."
         }
     },
     "CERTIFICATIONS_SECTION": {
@@ -122,18 +189,29 @@
             "OBTAINED": "OBTENU",
             "IN_PROGRESS": "EN COURS",
             "PLANNED": "PLANIFIÉ"
+        },
+        "INTRO": "Les examens que je prépare.",
+        "LABEL": {
+            "OBTAINED": "Obtenue",
+            "IN_PROGRESS": "En préparation",
+            "PLANNED": "Prévue"
         }
     },
     "CONTACT": {
         "NUM": "/06",
-        "TITLE": "Travaillons ensemble",
-        "TEXT": "Je recherche actuellement un stage de fin d'études en Cloud Computing / DevOps. Si mon profil vous intéresse, n'hésitez pas à me contacter.",
-        "CTA_EMAIL": "Email",
+        "TITLE": "Vous cherchez un stagiaire cloud ou DevOps ?",
+        "TEXT": "Je cherche un stage de fin d’études (PFE). L’e-mail est le moyen le plus rapide de me joindre.",
+        "CTA_EMAIL": "M’envoyer un e-mail",
         "CTA_LINKEDIN": "LinkedIn",
-        "CTA_GITHUB": "GitHub"
+        "CTA_GITHUB": "GitHub",
+        "EMAIL_LABEL": "E-mail",
+        "LOCATION_LABEL": "Localisation",
+        "AVAIL_LABEL": "Disponibilité",
+        "CTA_CV": "Télécharger le CV"
     },
     "FOOTER": {
         "BUILT_WITH": "Construit avec Angular",
-        "COPYRIGHT": "© 2026 Youssef Abidi"
+        "COPYRIGHT": "© 2026 Youssef Abidi",
+        "TAGLINE": "Élève ingénieur Cloud et DevOps, ESPRIT, Tunis"
     }
 }

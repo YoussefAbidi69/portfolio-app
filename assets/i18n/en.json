@@ -5,7 +5,12 @@
         "EXPERIENCE": "Experience",
         "PROJECTS": "Projects",
         "CERTIFICATIONS": "Certifications",
-        "CONTACT": "Contact"
+        "CONTACT": "Contact",
+        "SKIP": "Skip to content",
+        "THEME_LIGHT": "Switch to light theme",
+        "THEME_DARK": "Switch to dark theme",
+        "MENU_OPEN": "Open menu",
+        "MENU_CLOSE": "Close menu"
     },
     "HERO": {
         "BADGE": "OPEN TO OPPORTUNITIES",
@@ -18,7 +23,8 @@
         "STATS": {
             "TECHNOS": "Technologies",
             "PROJECTS": "Projects",
-            "CERTS": "Certifications"
+            "CERTS": "Certifications",
+            "INTERNSHIPS": "Internships"
         },
         "TERMINAL": {
             "NAME": "name",
@@ -30,7 +36,30 @@
             "FOCUS_3": "ai_driven_devops",
             "LOCATION": "location",
             "AVAILABILITY": "available"
-        }
+        },
+        "HEADLINE": "I build cloud platforms and the pipelines that ship to them.",
+        "STATUS": "Open to a final-year internship in cloud & DevOps",
+        "CTA_EMAIL": "Email me",
+        "DIAGRAM_TITLE": "How my GitOps platform ships a commit",
+        "PIPE": {
+            "COMMIT": "Push to Git",
+            "BUILD": "Build and test",
+            "IMAGE": "Build and push the image",
+            "SYNC": "Sync the Helm chart",
+            "RUN": "Running on Kubernetes"
+        },
+        "PODS": "pods healthy",
+        "GREETING": "Hi, I'm",
+        "AVAILABLE_TITLE": "Open to a PFE internship",
+        "AVAILABLE_SUB": "Cloud, DevOps or platform team",
+        "CTA_CONTACT": "Contact me",
+        "NOTICE": "Looking for a final-year (PFE) internship in a cloud, DevOps or platform team",
+        "ROLE_LINE": "Cloud and DevOps engineering student at ESPRIT, Tunis",
+        "LEAD": "I build GitOps delivery: a git push goes through CI and Argo CD to Kubernetes, with Prometheus and Grafana watching. Two internships, the last one on Azure.",
+        "CTA_PROJECTS": "View projects",
+        "WINDOW_ALT": "Jenkins run of gitops-demo-app: checkout, Kaniko build, push to Docker Hub, Helm values bump, GitOps commit, rollout on Kind, then Argo CD reports Synced and Healthy.",
+        "PLAY": "Play the pipeline",
+        "PAUSE": "Pause the pipeline"
     },
     "PROFILE": {
         "ROLE": "Cloud & DevOps Engineer",
@@ -38,22 +67,30 @@
     },
     "SKILLS": {
         "NUM": "/02",
-        "TITLE": "Tech stack",
+        "TITLE": "Stack",
         "META": "technologies · categories",
         "CATEGORIES": {
-            "CLOUD": "Cloud platforms",
-            "IAC": "IaC & automation",
-            "CONTAINERS": "Containers",
+            "CLOUD": "Cloud and infrastructure",
+            "DEVOPS": "DevOps",
             "BACKEND": "Backend",
-            "FRONTEND": "Frontend",
-            "CICD": "CI/CD",
-            "MONITORING": "Monitoring",
-            "OS": "OS & scripting"
+            "FRONTEND": "Frontend"
+        },
+        "INTRO": "The tools behind the projects above, in four groups.",
+        "LEVEL": {
+            "ADVANCED": "Daily use",
+            "INTERMEDIATE": "Comfortable",
+            "BEGINNER": "Learning"
         }
     },
     "EXPERIENCE": {
         "NUM": "/03",
-        "TITLE": "Experience"
+        "TITLE": "Experience",
+        "INTRO": "Two internships: web development at ASE, then DevOps and cloud at Excellia.",
+        "TYPE": "Internship",
+        "CURRENT": "Current",
+        "STACK": "Tools used",
+        "CASE": "Read the case study",
+        "PREPARING": "Preparing"
     },
     "EXPERIENCES": {
         "ASE": {
@@ -64,44 +101,67 @@
         },
         "EXCELLIA": {
             "ROLE": "DevOps & Cloud intern",
-            "COMPANY": "Excellia — Excellia",
+            "COMPANY": "Excellia",
             "PERIOD": "Jun — Aug 2026",
             "DESC": "Developed a cloud-native e-commerce platform using Azure services, with automated CI/CD pipelines, GitOps deployments, and comprehensive monitoring and alerting."
         }
-
     },
     "PROJECTS_SECTION": {
         "NUM": "/04",
-        "TITLE": "Selected projects",
+        "TITLE": "Projects",
         "FILTER": {
-            "ALL": "all",
-            "CLOUD": "cloud",
-            "DEVOPS": "devops",
-            "WEB": "web",
-            "AI": "ai",
-            "OTHER": "other"
+            "ALL": "All",
+            "CLOUD": "Cloud",
+            "DEVOPS": "DevOps",
+            "WEB": "Web",
+            "AI": "AI",
+            "OTHER": "Other"
         },
         "CTA_CODE": "Code",
         "CTA_DEMO": "Demo",
         "FEATURED": "FEATURED",
-        "EMPTY": "No projects in this category yet."
+        "EMPTY": "No projects in this category yet.",
+        "MORE": "more",
+        "INTRO": "Six projects, three of them GitOps on Kubernetes. Pick one to read how it was built.",
+        "CASE_PROBLEM": "Problem",
+        "CASE_BUILT": "What I built",
+        "CASE_RESULT": "Result",
+        "CASE_STACK": "Stack",
+        "CASE_CODE": "Code on GitHub",
+        "CASE_LIST": "Project list",
+        "CASE_PAUSE": "Pause the diagram",
+        "CASE_PLAY": "Play the diagram",
+        "FILTER_LABEL": "Filter projects by type",
+        "FLOW_LABEL": "Architecture, from source to running service"
     },
     "PROJECTS": {
         "PI_CLOUD": {
             "TITLE": "PI Cloud — Private Cloud Platform",
-            "DESC": "End-to-end private cloud deployment: IaaS with OpenStack, Ansible automation, Kubernetes orchestration, and a full-stack app (TrustedWork) with Spring Boot + Angular and AI integration."
+            "DESC": "End-to-end private cloud deployment: IaaS with OpenStack, Ansible automation, Kubernetes orchestration, and a full-stack app (TrustedWork) with Spring Boot + Angular and AI integration.",
+            "PROBLEM": "Run a full application on a private cloud we installed ourselves, instead of on a public provider.",
+            "BUILT": "An OpenStack IaaS set up with Ansible, a Kubernetes cluster on top of it, and TrustedWork, a Spring Boot and Angular app with an AI feature, deployed there in Docker containers.",
+            "RESULT": "TrustedWork runs end to end on infrastructure the team installed and automated, from the virtual machines to the containers."
         },
         "ASE_VISITOR": {
             "TITLE": "Visitor Management System",
-            "DESC": "Autonomous visitor-management web app with barcode & RFID integration, digital traceability, PDF/CSV reporting, and an admin dashboard."
+            "DESC": "Autonomous visitor-management web app with barcode & RFID integration, digital traceability, PDF/CSV reporting, and an admin dashboard.",
+            "PROBLEM": "ASE needed visitors checked in and traced digitally, with reports an admin could pull.",
+            "BUILT": "An Angular and Spring Boot app on MySQL that reads barcodes and RFID badges at check-in, keeps a trace of each visit, and exports PDF and CSV reports from an admin dashboard.",
+            "RESULT": "Delivered during my internship as a working platform: check-in by badge, a visit history and exportable reports."
         },
         "GAMEMASTER": {
             "TITLE": "GameMasterFX — E-sport platform",
-            "DESC": "Full web + desktop application to manage an E-sport service: tournaments, players, stats."
+            "DESC": "Full web + desktop application to manage an E-sport service: tournaments, players, stats.",
+            "PROBLEM": "Organisers of e-sports events needed one place to manage tournaments, teams and players.",
+            "BUILT": "A Symfony 6 web app and a JavaFX desktop app on one MySQL database, covering tournaments, players and their stats.",
+            "RESULT": "The web and desktop apps work on the same data, so an organiser can use either one."
         },
         "QT": {
             "TITLE": "Qt factory manager",
-            "DESC": "Qt application for factory management with an interactive mockup and Arduino integration."
+            "DESC": "Qt application for factory management with an interactive mockup and Arduino integration.",
+            "PROBLEM": "Manage a factory from a desktop tool connected to real hardware, not only to a database.",
+            "BUILT": "A Qt and C++ application with an interactive mock-up of the factory, connected to an Arduino board.",
+            "RESULT": "The app and the Arduino board work together in one demo, from the screen to the hardware."
         },
         "WEBAPP": {
             "TITLE": "Management web app",
@@ -109,11 +169,17 @@
         },
         "DEVOPS_GITOPS": {
             "TITLE": "Production-Inspired DevOps & GitOps Platform",
-            "DESC": "Designed and implemented an end-to-end DevOps & GitOps platform featuring automated CI/CD with Jenkins and Kaniko, GitOps deployments with Argo CD, Kubernetes orchestration using Kind and Helm, NGINX Ingress, Prometheus & Grafana monitoring, and Alertmanager email notifications. Every Git push automatically builds, deploys,   monitors, and updates the application through a fully automated pipeline."
+            "DESC": "Designed and implemented an end-to-end DevOps & GitOps platform featuring automated CI/CD with Jenkins and Kaniko, GitOps deployments with Argo CD, Kubernetes orchestration using Kind and Helm, NGINX Ingress, Prometheus & Grafana monitoring, and Alertmanager email notifications. Every Git push automatically builds, deploys,   monitors, and updates the application through a fully automated pipeline.",
+            "PROBLEM": "Shipping a change meant building, pushing and deploying by hand, with no view of what was running in the cluster.",
+            "BUILT": "A Jenkins pipeline running as a Kubernetes agent on a Kind cluster. Kaniko builds the image without Docker-in-Docker, pushes it to Docker Hub and bumps the tag in the Helm values of a GitOps repo. Argo CD syncs the cluster behind NGINX Ingress; Prometheus, Grafana and Alertmanager watch it.",
+            "RESULT": "A git push reaches the cluster with no manual step, and Alertmanager emails an alert when something breaks. The whole platform rebuilds locally from the repo."
         },
         "ECOMMERCE_GITOPS_AZURE": {
             "TITLE": "E-commerce DevOps & GitOps on Azure",
-            "DESC": "Developed a cloud-native e-commerce platform using Azure services, with automated CI/CD pipelines, GitOps deployments, and comprehensive monitoring and alerting."
+            "DESC": "Developed a cloud-native e-commerce platform using Azure services, with automated CI/CD pipelines, GitOps deployments, and comprehensive monitoring and alerting.",
+            "PROBLEM": "Eight microservices, PostgreSQL, MongoDB and Kafka had to come up in the right order, and every manual kubectl apply drifted from what was in git.",
+            "BUILT": "A GitOps repo that Argo CD reads as an App of Apps: platform, data and app in sync waves. CloudNativePG with PgBouncer, Kafka through Strimzi, MongoDB, Traefik and cert-manager on a kubeadm cluster on Azure. GitLab CI builds each image, pushes it and bumps its tag with Kustomize.",
+            "RESULT": "Every commit on main is reconciled to the cluster automatically. Data and app heal themselves and prune what was removed; namespaces and storage classes are never pruned by accident."
         }
     },
     "CERTIFICATIONS_SECTION": {
@@ -123,18 +189,29 @@
             "OBTAINED": "VERIFIED",
             "IN_PROGRESS": "IN PROGRESS",
             "PLANNED": "PLANNED"
+        },
+        "INTRO": "Exams I am preparing for next.",
+        "LABEL": {
+            "OBTAINED": "Certified",
+            "IN_PROGRESS": "Studying",
+            "PLANNED": "Planned"
         }
     },
     "CONTACT": {
         "NUM": "/06",
-        "TITLE": "Let's work together",
-        "TEXT": "I'm currently looking for a final-year internship in Cloud Computing / DevOps. If my profile interests you, feel free to reach out.",
-        "CTA_EMAIL": "Email",
+        "TITLE": "Hiring a cloud or DevOps intern?",
+        "TEXT": "I’m looking for a final-year (PFE) internship. Email is the fastest way to reach me.",
+        "CTA_EMAIL": "Send me an email",
         "CTA_LINKEDIN": "LinkedIn",
-        "CTA_GITHUB": "GitHub"
+        "CTA_GITHUB": "GitHub",
+        "EMAIL_LABEL": "Email",
+        "LOCATION_LABEL": "Location",
+        "AVAIL_LABEL": "Availability",
+        "CTA_CV": "Download CV"
     },
     "FOOTER": {
         "BUILT_WITH": "Built with Angular",
-        "COPYRIGHT": "© 2026 Youssef Abidi"
+        "COPYRIGHT": "© 2026 Youssef Abidi",
+        "TAGLINE": "Cloud and DevOps engineering student, ESPRIT, Tunis"
     }
 }

@@ -1,16 +1,25 @@
 [
-      {
+  {
     "id": "excellia-2026",
     "role": "EXPERIENCES.EXCELLIA.ROLE",
     "company": "EXPERIENCES.EXCELLIA.COMPANY",
     "companyUrl": "",
     "period": "EXPERIENCES.EXCELLIA.PERIOD",
     "description": "EXPERIENCES.EXCELLIA.DESC",
-    "stack": ["Kubernetes", "Azure", "Docker", "Argo CD", "GitLab CI", "Spring Boot", "Angular"],
+    "stack": [
+      "Kubernetes",
+      "Azure",
+      "Docker",
+      "Argo CD",
+      "GitLab CI",
+      "Spring Boot",
+      "Angular"
+    ],
     "links": {
       "github": "https://github.com/YoussefAbidi69/gitops-ecommerce"
     },
-    "current": false
+    "current": false,
+    "project": "ecommerce_gitops_azure"
   },
   {
     "id": "ase-2025",
@@ -19,10 +28,16 @@
     "companyUrl": "",
     "period": "EXPERIENCES.ASE.PERIOD",
     "description": "EXPERIENCES.ASE.DESC",
-    "stack": ["Angular", "Spring Boot", "MySQL", "Git"],
-        "links": {
+    "stack": [
+      "Angular",
+      "Spring Boot",
+      "MySQL",
+      "Git"
+    ],
+    "links": {
       "github": "https://github.com/YoussefAbidi69/ASE_stage"
     },
-    "current": false
+    "current": false,
+    "project": "ase-visitor"
   }
 ]
