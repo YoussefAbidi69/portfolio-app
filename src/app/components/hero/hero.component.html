@@ -1,96 +1,55 @@
-<section id="home" class="hero" appScrollReveal>
+<section id="top" class="hero">
     <div class="container hero-grid" *ngIf="profile$ | async as profile">
 
-        <div class="hero-text">
-            <div class="availability" *ngIf="profile.available">
-                <span class="pulse">
-                    <span class="pulse-ring"></span>
-                    <span class="pulse-dot"></span>
-                </span>
-                <span>{{ 'HERO.BADGE' | translate }}</span>
+        <div class="hero-text" data-enter>
+            <div class="who">
+                <img src="assets/images/profile.jpeg" [alt]="profile.name" width="64" height="64">
+                <p class="notice"><span class="breathe" aria-hidden="true"></span>{{ 'HERO.NOTICE' | translate }}</p>
             </div>
-
-            <div class="cmd">{{ 'HERO.CMD' | translate }}</div>
-
-            <h1 class="hero-title">
-                {{ 'HERO.TITLE_LINE1' | translate }}<br>
-                <span class="gradient-text italic">{{ typedSubtitle() }}</span><span class="cursor-blink">_</span>
-            </h1>
-
-            <p class="hero-desc">{{ 'HERO.DESCRIPTION' | translate }}</p>
-
-            <div class="hero-cta">
-                <a href="#contact" class="btn btn-primary">
-                    {{ 'HERO.CTA_HIRE' | translate }}
-                    <span class="arrow">→</span>
-                </a>
-                <a [href]="profile.cvUrl" download class="btn btn-outline">
-                    <span class="arrow" style="color: var(--accent-primary);">↓</span>
-                    {{ 'HERO.CTA_CV' | translate }}
-                </a>
-            </div>
-
-            <div class="hero-stats">
-                <div class="stat">
-                    <div class="stat-num gradient-text" [appCountUp]="(techCount$ | async) || 0" suffix="+">00+</div>
-                    <div class="stat-label">{{ 'HERO.STATS.TECHNOS' | translate }}</div>
-                </div>
-                <div class="stat-sep"></div>
-                <div class="stat">
-                    <div class="stat-num gradient-text" [appCountUp]="(projectsCount$ | async) || 0" suffix="+">00+</div>
-                    <div class="stat-label">{{ 'HERO.STATS.PROJECTS' | translate }}</div>
-                </div>
-                <div class="stat-sep"></div>
-                <div class="stat">
-                    <div class="stat-num gradient-text" [appCountUp]="(certificationsCount$ | async) || 0" suffix="+">00+</div>
-                    <div class="stat-label">{{ 'HERO.STATS.CERTS' | translate }}</div>
-                </div>
+            <h1 class="name">{{ profile.name }}</h1>
+            <p class="role">{{ 'HERO.ROLE_LINE' | translate }}</p>
+            <p class="lede">{{ 'HERO.LEAD' | translate }}</p>
+            <div class="actions">
+                <a [href]="'mailto:' + profile.email" class="btn btn-primary">{{ 'HERO.CTA_CONTACT' | translate }}</a>
+                <a href="#projects" class="btn btn-outline">{{ 'HERO.CTA_PROJECTS' | translate }}<span class="arrow" aria-hidden="true">↓</span></a>
             </div>
         </div>
 
-        <div class="hero-terminal">
-            <div class="term-bar">
-                <div class="dots">
-                    <span class="d red"></span>
-                    <span class="d yellow"></span>
-                    <span class="d green"></span>
+        <div class="visual" data-enter>
+            <div class="window" role="img" [attr.aria-label]="'HERO.WINDOW_ALT' | translate">
+                <div class="win-bar">
+                    <app-tech-icon name="Jenkins" [size]="22"></app-tech-icon>
+                    <span class="win-title">gitops-demo-app</span>
+                    <span class="win-branch">main</span>
+                    <button type="button" class="win-pause" (click)="togglePause()"
+                        [attr.aria-label]="(paused() ? 'HERO.PLAY' : 'HERO.PAUSE') | translate" [attr.aria-pressed]="paused()">
+                        <svg *ngIf="!paused()" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                        <svg *ngIf="paused()" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
                 </div>
-                <div class="term-title">~/youssef — zsh</div>
-                <div style="width:36px"></div>
-            </div>
-            <div class="term-body">
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 0">
-                    <span class="prompt">➜</span> <span class="path">~</span> cat profile.yaml
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 1">
-                    <span class="key">{{ 'HERO.TERMINAL.NAME' | translate }}:</span> <span class="val">{{ profile.name }}</span>
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 2">
-                    <span class="key">{{ 'HERO.TERMINAL.ROLE' | translate }}:</span> <span class="val">{{ 'HERO.TERMINAL.ROLE_VALUE' | translate }}</span>
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 3">
-                    <span class="key">{{ 'HERO.TERMINAL.FOCUS' | translate }}:</span>
-                </div>
-                <div class="line indent tl-anim" [class.tl-visible]="terminalLineCount() > 4">
-                    - {{ 'HERO.TERMINAL.FOCUS_1' | translate }}
-                </div>
-                <div class="line indent tl-anim" [class.tl-visible]="terminalLineCount() > 5">
-                    - {{ 'HERO.TERMINAL.FOCUS_2' | translate }}
-                </div>
-                <div class="line indent tl-anim" [class.tl-visible]="terminalLineCount() > 6">
-                    - {{ 'HERO.TERMINAL.FOCUS_3' | translate }}
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 7">
-                    <span class="key">{{ 'HERO.TERMINAL.LOCATION' | translate }}:</span> <span class="val">{{ profile.location }}</span>
-                </div>
-                <div class="line tl-anim" [class.tl-visible]="terminalLineCount() > 8">
-                    <span class="key">{{ 'HERO.TERMINAL.AVAILABILITY' | translate }}:</span> <span class="bool">{{ profile.available }}</span>
-                </div>
-                <div class="line">
-                    <span class="prompt">➜</span> <span class="path">~</span> <span class="caret"></span>
-                </div>
-            </div>
-        </div>
 
+                <ol class="stages" aria-hidden="true">
+                    <li *ngFor="let s of stages; let i = index" class="stage"
+                        [class.done]="i < step()" [class.run]="i === step()">
+                        <app-tech-icon [name]="s.icon" [size]="34"></app-tech-icon>
+                        <span class="st-text">
+                            <span class="st-name">{{ s.name }}</span>
+                            <span class="st-cmd">{{ s.cmd }}</span>
+                        </span>
+                        <span class="st-state">
+                            <svg *ngIf="i < step()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+                            <span *ngIf="i === step()" class="spin"></span>
+                        </span>
+                    </li>
+                </ol>
+
+                <div class="sync" aria-hidden="true">
+                    <app-tech-icon name="Argo CD" [size]="28"></app-tech-icon>
+                    <span class="sync-text"><span class="st-name">Argo CD</span><span class="st-cmd">gitops-demo-app</span></span>
+                    <span class="pill" [class.on]="step() >= stages.length">{{ step() >= stages.length ? 'Synced · Healthy' : 'OutOfSync' }}</span>
+                </div>
+            </div>
+
+        </div>
     </div>
 </section>

@@ -1,39 +1,26 @@
 <section id="certifications" class="certs" appScrollReveal>
     <div class="container">
         <app-section-heading
-            [num]="'CERTIFICATIONS_SECTION.NUM' | translate"
-            [title]="'CERTIFICATIONS_SECTION.TITLE' | translate">
+            [title]="'CERTIFICATIONS_SECTION.TITLE' | translate"
+            [intro]="'CERTIFICATIONS_SECTION.INTRO' | translate">
         </app-section-heading>
 
-        <div class="grid" *ngIf="certifications$ | async as certs">
-            <a
-                *ngFor="let c of certs"
-                [href]="c.verifyUrl || null"
-                [target]="c.verifyUrl ? '_blank' : null"
-                class="cert-card"
-                [class.verifiable]="!!c.verifyUrl"
-                [class.pending]="c.status !== 'obtained'">
-
-                <div class="badge-icon"
-                     [style.--brand]="c.issuerColor || 'var(--accent-primary)'">
-                    {{ c.shortCode || '?' }}
-                </div>
-
-                <div class="cert-body">
-                    <div class="cert-name">{{ c.name }}</div>
-                    <div class="cert-meta">{{ c.issuer }} · {{ c.date }}</div>
-
+        <div class="cert-grid" *ngIf="certifications$ | async as certs">
+            <article *ngFor="let c of certs" class="cert card">
+                <div class="cert-top">
+                    <app-tech-icon [name]="issuerIcon(c)" [size]="52"></app-tech-icon>
                     <span class="status" [attr.data-status]="c.status">
-                        <span class="dot"></span>
+                        <span class="dot" aria-hidden="true"></span>
                         {{ statusKey(c.status) | translate }}
                     </span>
                 </div>
-
-                <svg *ngIf="c.verifyUrl" class="ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" y1="14" x2="21" y2="3"/>
-                </svg>
-            </a>
+                <h3 class="cert-name">{{ c.name }}</h3>
+                <p class="cert-issuer">{{ c.issuer }}</p>
+                <a *ngIf="c.verifyUrl" [href]="c.verifyUrl" target="_blank" rel="noopener" class="link cert-verify">
+                    {{ 'CERTIFICATIONS_SECTION.LABEL.OBTAINED' | translate }}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+            </article>
         </div>
     </div>
 </section>

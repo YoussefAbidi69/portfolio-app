@@ -16,7 +16,7 @@ interface TermLine {
     imports: [NgFor, NgIf, NgClass, FormsModule],
     template: `
     <!-- Trigger button -->
-    <button class="tn-trigger" (click)="open()" title="Open terminal (Ctrl+K)">
+    <button class="tn-trigger" (click)="open()" title="Open terminal (Ctrl+K)" aria-label="Open terminal (Ctrl+K)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
         </svg>
@@ -89,7 +89,7 @@ interface TermLine {
         gap: 7px;
         padding: 6px 13px;
         border-radius: var(--radius-md, 10px);
-        border: 0.5px solid var(--border-default);
+        border: 1px solid var(--border-default);
         background: transparent;
         color: var(--text-muted);
         font-family: var(--font-mono, monospace);
@@ -107,17 +107,28 @@ interface TermLine {
         font-size: 0.6rem;
         padding: 1px 5px;
         border-radius: 4px;
-        border: 0.5px solid var(--border-default);
+        border: 1px solid var(--border-default);
         color: var(--text-faint);
-        background: var(--bg-elevated, #0F1629);
+        background: var(--bg-deep);
         font-family: var(--font-mono, monospace);
     }
+
+    .tn-trigger {
+        width: 38px; height: 38px; padding: 0; margin: 0;
+        justify-content: center;
+        border-color: transparent;
+        border-radius: var(--radius-md, 8px);
+        color: var(--slate);
+        background: transparent;
+    }
+    .tn-trigger:hover { border-color: var(--line); color: var(--ink); background: transparent; }
+    .tn-trigger span, .tn-trigger kbd { display: none; }
 
     /* Overlay */
     .tn-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(6, 9, 18, 0.7);
+        background: rgba(0, 0, 0, 0.55);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         z-index: 800;
@@ -135,14 +146,14 @@ interface TermLine {
     /* Window */
     .tn-window {
         width: min(640px, 100%);
-        background: #0A0E1A;
-        border: 0.5px solid rgba(34,211,238,0.2);
+        background: var(--bg-surface);
+        border: 1px solid rgba(var(--accent-rgb),0.2);
         border-radius: 16px;
         overflow: hidden;
         box-shadow:
-            0 0 0 1px rgba(34,211,238,0.05),
+            0 0 0 1px rgba(var(--accent-rgb),0.05),
             0 30px 80px -20px rgba(0,0,0,0.7),
-            0 0 100px -30px rgba(34,211,238,0.25);
+            0 0 100px -30px rgba(var(--accent-rgb),0.25);
         animation: window-in 0.25s cubic-bezier(0.22,1,0.36,1) both;
     }
     @keyframes window-in {
@@ -155,8 +166,8 @@ interface TermLine {
         display: flex;
         align-items: center;
         padding: 10px 14px;
-        border-bottom: 0.5px solid rgba(255,255,255,0.06);
-        background: rgba(255,255,255,0.02);
+        border-bottom: 1px solid var(--border-subtle);
+        background: var(--border-subtle);
     }
     .tn-dots { display: flex; gap: 6px; }
     .d { width: 11px; height: 11px; border-radius: 50%; cursor: pointer; }
@@ -168,19 +179,19 @@ interface TermLine {
         text-align: center;
         font-family: var(--font-mono, monospace);
         font-size: 0.7rem;
-        color: #64748B;
+        color: var(--text-faint);
     }
     .esc-hint {
         font-size: 0.6rem;
         padding: 2px 7px;
         border-radius: 4px;
-        border: 0.5px solid rgba(255,255,255,0.12);
-        color: #64748B;
-        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border-default);
+        color: var(--text-faint);
+        background: var(--border-subtle);
         cursor: pointer;
         font-family: var(--font-mono, monospace);
     }
-    .esc-hint:hover { color: #94A3B8; border-color: rgba(255,255,255,0.2); }
+    .esc-hint:hover { color: var(--text-muted); border-color: var(--border-strong); }
 
     /* Output */
     .tn-output {
@@ -192,19 +203,19 @@ interface TermLine {
         max-height: 280px;
         overflow-y: auto;
         scrollbar-width: thin;
-        scrollbar-color: rgba(255,255,255,0.1) transparent;
+        scrollbar-color: var(--border-default) transparent;
     }
     .tn-line { display: flex; align-items: baseline; gap: 8px; }
-    .tn-prompt { color: #22D3EE; flex-shrink: 0; }
+    .tn-prompt { color: var(--accent-primary); flex-shrink: 0; }
     .tn-arrow  { flex-shrink: 0; }
-    .type-cmd    .tn-text { color: #F1F5F9; }
-    .type-output .tn-text { color: #94A3B8; padding-left: 16px; }
-    .type-info   .tn-text { color: #A78BFA; }
-    .type-success .tn-arrow { color: #34D399; }
-    .type-success .tn-text  { color: #34D399; }
+    .type-cmd    .tn-text { color: var(--text-primary); }
+    .type-output .tn-text { color: var(--text-muted); padding-left: 16px; }
+    .type-info   .tn-text { color: var(--accent-secondary); }
+    .type-success .tn-arrow { color: var(--status-success); }
+    .type-success .tn-text  { color: var(--status-success); }
     .type-error  .tn-arrow { color: #F87171; }
     .type-error  .tn-text  { color: #F87171; }
-    .type-muted  .tn-text  { color: #475569; padding-left: 16px; }
+    .type-muted  .tn-text  { color: var(--text-faint); padding-left: 16px; }
 
     /* Input row */
     .tn-input-row {
@@ -212,7 +223,7 @@ interface TermLine {
         align-items: center;
         gap: 10px;
         padding: 8px 20px 10px;
-        border-top: 0.5px solid rgba(255,255,255,0.05);
+        border-top: 1px solid var(--border-subtle);
     }
     .tn-input {
         flex: 1;
@@ -221,13 +232,13 @@ interface TermLine {
         outline: none;
         font-family: var(--font-mono, monospace);
         font-size: 0.82rem;
-        color: #F1F5F9;
-        caret-color: #22D3EE;
+        color: var(--text-primary);
+        caret-color: var(--accent-primary);
     }
-    .tn-input::placeholder { color: #475569; }
+    .tn-input::placeholder { color: var(--text-faint); }
     .tn-caret {
         width: 7px; height: 14px;
-        background: #22D3EE;
+        background: var(--accent-primary);
         border-radius: 1px;
         animation: blink 1.1s step-end infinite;
         flex-shrink: 0;
@@ -240,28 +251,28 @@ interface TermLine {
         align-items: center;
         gap: 6px;
         padding: 10px 20px;
-        border-top: 0.5px solid rgba(255,255,255,0.05);
+        border-top: 1px solid var(--border-subtle);
         flex-wrap: wrap;
     }
     .tn-quick-label {
         font-family: var(--font-mono, monospace);
         font-size: 0.65rem;
-        color: #475569;
+        color: var(--text-faint);
     }
     .tn-pill {
         font-family: var(--font-mono, monospace);
         font-size: 0.68rem;
         padding: 3px 11px;
         border-radius: 999px;
-        border: 0.5px solid rgba(34,211,238,0.25);
-        background: rgba(34,211,238,0.06);
-        color: #22D3EE;
+        border: 1px solid rgba(var(--accent-rgb),0.25);
+        background: rgba(var(--accent-rgb),0.06);
+        color: var(--accent-primary);
         cursor: pointer;
         transition: all 0.18s;
     }
     .tn-pill:hover {
-        background: rgba(34,211,238,0.14);
-        border-color: rgba(34,211,238,0.5);
+        background: rgba(var(--accent-rgb),0.14);
+        border-color: rgba(var(--accent-rgb),0.5);
     }
 
     /* Hints */
@@ -269,12 +280,12 @@ interface TermLine {
         display: flex;
         gap: 16px;
         padding: 8px 20px 12px;
-        border-top: 0.5px solid rgba(255,255,255,0.04);
+        border-top: 1px solid var(--border-subtle);
     }
     .tn-hints span {
         font-family: var(--font-mono, monospace);
         font-size: 0.6rem;
-        color: #475569;
+        color: var(--text-faint);
         display: flex;
         align-items: center;
         gap: 4px;
@@ -282,9 +293,9 @@ interface TermLine {
     .tn-hints kbd {
         padding: 1px 5px;
         border-radius: 3px;
-        border: 0.5px solid rgba(255,255,255,0.1);
-        background: rgba(255,255,255,0.04);
-        color: #64748B;
+        border: 1px solid var(--border-default);
+        background: var(--border-subtle);
+        color: var(--text-faint);
         font-family: var(--font-mono, monospace);
         font-size: 0.58rem;
     }
@@ -392,7 +403,7 @@ export class TerminalNavComponent implements OnInit, AfterViewChecked {
                     { type: 'muted',  text: 'skills              → navigate to skills' },
                     { type: 'muted',  text: 'projects            → navigate to projects' },
                     { type: 'muted',  text: 'experience          → navigate to experience' },
-                    { type: 'muted',  text: 'certifications      → navigate to certifications' },
+                    { type: 'muted',  text: 'certifications      → exams in preparation (experience)' },
                     { type: 'muted',  text: 'contact             → navigate to contact' },
                     { type: 'muted',  text: 'cat profile.yaml    → show profile details' },
                     { type: 'muted',  text: 'open github         → open GitHub profile' },
@@ -422,13 +433,13 @@ export class TerminalNavComponent implements OnInit, AfterViewChecked {
                     { type: 'output', text: '  /stack         tech skills' },
                     { type: 'output', text: '  /experience    work history' },
                     { type: 'output', text: '  /projects      selected projects' },
-                    { type: 'output', text: '  /certifications certifications' },
+                    { type: 'output', text: '  /experience     certifications in preparation' },
                     { type: 'output', text: '  /contact       get in touch' },
                 ]);
                 break;
 
             case 'home':
-                this.navigate('#home', 'Navigating to home...');
+                this.navigate('#top', 'Navigating to home...');
                 break;
             case 'skills':
             case 'cd skills':
@@ -444,7 +455,7 @@ export class TerminalNavComponent implements OnInit, AfterViewChecked {
                 break;
             case 'certifications':
             case 'cd certifications':
-                this.navigate('#certifications', 'Navigating to certifications...');
+                this.navigate('#experience', 'Certifications in preparation are listed under experience...');
                 break;
             case 'contact':
             case 'cd contact':

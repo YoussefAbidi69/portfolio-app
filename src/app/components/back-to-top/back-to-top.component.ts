@@ -5,7 +5,7 @@ import { Component, HostListener, signal } from '@angular/core';
     selector: 'app-back-to-top',
     standalone: true,
     template: `
-        <button class="fab" [class.visible]="visible()" (click)="scrollTop()" aria-label="Back to top">
+        <button type="button" class="fab" [class.visible]="visible()" [attr.tabindex]="visible() ? 0 : -1" [attr.aria-hidden]="!visible()" (click)="scrollTop()" aria-label="Back to top">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="18 15 12 9 6 15"></polyline>
             </svg>
@@ -15,26 +15,27 @@ import { Component, HostListener, signal } from '@angular/core';
         .fab {
             position: fixed;
             bottom: 24px; right: 24px;
-            width: 42px; height: 42px;
-            border-radius: 50%;
-            background: var(--bg-glass-strong);
-            backdrop-filter: blur(10px);
-            border: 0.5px solid var(--border-default);
-            color: var(--accent-primary);
+            width: 44px; height: 44px;
+            border-radius: var(--radius-md);
+            background: var(--paper);
+            border: 1px solid var(--border-default);
+            color: var(--text-muted);
             cursor: pointer;
             opacity: 0;
             transform: translateY(20px);
-            transition: all 0.3s var(--ease-out);
+            pointer-events: none;
+            transition: opacity 0.3s, transform 0.3s var(--ease-out), color 0.2s, border-color 0.2s;
             display: flex; align-items: center; justify-content: center;
             z-index: 900;
         }
         .fab.visible {
             opacity: 1;
+            pointer-events: auto;
             transform: translateY(0);
         }
         .fab:hover {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 20px var(--accent-primary-glow);
+            border-color: var(--text-muted);
+            color: var(--text-primary);
         }
     `]
 })
@@ -43,10 +44,13 @@ export class BackToTopComponent {
 
     @HostListener('window:scroll')
     onScroll(): void {
-        this.visible.set(window.scrollY > 500);
+        // shown mid-page; hidden over the footer, which has its own way back up
+        const nearEnd = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 480;
+        this.visible.set(window.scrollY > 500 && !nearEnd);
     }
 
     scrollTop(): void {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        (document.querySelector('.brand') as HTMLElement | null)?.focus({ preventScroll: true });
     }
 }

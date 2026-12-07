@@ -6,10 +6,8 @@ export class ThemeService {
 
     constructor() {
         const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
-        const prefersDark = typeof window !== 'undefined'
-            ? window.matchMedia('(prefers-color-scheme: dark)').matches
-            : true;
-        const dark = saved ? saved === 'dark' : prefersDark;
+        // dark is the designed default; light is an opt-in
+        const dark = saved ? saved === 'dark' : true;
         this.isDark.set(dark);
         this.apply(dark);
     }

@@ -1,78 +1,81 @@
-<section id="projects" class="projects" appScrollReveal>
-    <div class="container">
-        <div class="proj-head">
-            <app-section-heading
-                [num]="'PROJECTS_SECTION.NUM' | translate"
-                [title]="'PROJECTS_SECTION.TITLE' | translate">
-            </app-section-heading>
+<section id="projects" class="projects section-alt" [class.m-armed]="armed()" [class.m-run]="running()">
+    <div class="m-panel" aria-hidden="true"><span class="m-line"></span></div>
 
-            <div class="filters">
-                <button
-                    *ngFor="let f of filters"
-                    class="filter"
-                    [class.active]="active() === f.key"
-                    (click)="setFilter(f.key)">
-                    {{ f.i18n | translate }}
-                </button>
-            </div>
+    <div class="container">
+        <div class="section-head m-block">
+            <h2 class="title">{{ 'PROJECTS_SECTION.TITLE' | translate }}</h2>
+            <p class="intro">{{ 'PROJECTS_SECTION.INTRO' | translate }}</p>
         </div>
 
-        <div class="proj-grid">
-            <article
-                *ngFor="let p of visible(); trackBy: trackId"
-                class="proj-card"
-                [class.featured]="p.featured"
-                [attr.data-cat]="p.category"
-                appTilt>
-
-                <!-- Cover -->
-                <div class="p-cover">
-                    <div class="p-cover-glow"></div>
-                    <div class="p-cover-grid"></div>
-                    <div class="p-cover-top">
-                        <span *ngIf="p.featured" class="p-featured">
-                            <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                            FEATURED
-                        </span>
-                        <span class="p-date">{{ formatDate(p.date) }}</span>
-                    </div>
-                    <div class="p-cover-bottom">
-                        <span class="p-cat-pill">{{ p.category }}</span>
-                        <span class="p-id">{{ p.id }}</span>
-                    </div>
+        <div class="frame m-block" *ngIf="current() as p">
+            <aside class="side">
+                <div class="filters" role="group" [attr.aria-label]="'PROJECTS_SECTION.FILTER_LABEL' | translate">
+                    <button type="button" *ngFor="let f of filters()" class="chip"
+                        [class.on]="active() === f.key" [attr.aria-pressed]="active() === f.key"
+                        (click)="setFilter(f.key)">{{ f.i18n | translate }}</button>
                 </div>
 
-                <!-- Body -->
-                <div class="p-body">
-                    <div class="p-body-top">
-                        <h3 class="p-title">{{ p.title | translate }}</h3>
-                        <div class="p-links">
-                            <a *ngIf="p.links.github" [href]="p.links.github" target="_blank" class="p-link" aria-label="GitHub">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                                </svg>
-                            </a>
-                            <a *ngIf="p.links.demo" [href]="p.links.demo" target="_blank" class="p-link" aria-label="Demo">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                    <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
+                <div class="list" role="tablist" aria-orientation="vertical" [attr.aria-label]="'PROJECTS_SECTION.CASE_LIST' | translate"
+                    (keydown)="onListKey($event)">
+                    <button type="button" *ngFor="let item of visible(); trackBy: trackId" role="tab" class="item"
+                        [id]="'tab-' + item.id" [attr.aria-controls]="'case-panel'"
+                        [attr.aria-selected]="item.id === p.id" [attr.tabindex]="item.id === p.id ? 0 : -1"
+                        [class.on]="item.id === p.id" (click)="select(item.id)">
+                        <span class="item-title">{{ item.title | translate }}</span>
+                        <span class="item-meta">{{ ('PROJECTS_SECTION.FILTER.' + item.category.toUpperCase()) | translate }} · {{ formatDate(item.date) }}</span>
+                    </button>
+                </div>
+            </aside>
 
-                    <p class="p-desc">{{ p.description | translate }}</p>
-
-                    <div class="p-stack">
-                        <app-tech-badge *ngFor="let t of p.stack" [name]="t"></app-tech-badge>
+            <article id="case-panel" class="case" role="tabpanel" [attr.aria-labelledby]="'tab-' + p.id" tabindex="0">
+                <header class="case-head">
+                    <div>
+                        <p class="label">{{ ('PROJECTS_SECTION.FILTER.' + p.category.toUpperCase()) | translate }} · {{ formatDate(p.date) }}</p>
+                        <h3 class="case-title">{{ p.title | translate }}</h3>
                     </div>
+                    <a *ngIf="p.links.github" [href]="p.links.github" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                        {{ 'PROJECTS_SECTION.CASE_CODE' | translate }}
+                    </a>
+                </header>
+
+                <div class="diagram" [class.paused]="paused()">
+                    <ol class="flow" [attr.aria-label]="'PROJECTS_SECTION.FLOW_LABEL' | translate">
+                        <ng-container *ngFor="let n of flowFor(p); let last = last; let i = index">
+                            <li class="node">
+                                <app-tech-icon [name]="n" [size]="44"></app-tech-icon>
+                                <span class="node-name">{{ n }}</span>
+                            </li>
+                            <li *ngIf="!last" class="edge" aria-hidden="true"><span class="pulse" [style.animation-delay.ms]="i * 420"></span></li>
+                        </ng-container>
+                    </ol>
+                    <button type="button" class="diagram-pause" (click)="paused.set(!paused())"
+                        [attr.aria-pressed]="paused()" [attr.aria-label]="(paused() ? 'PROJECTS_SECTION.CASE_PLAY' : 'PROJECTS_SECTION.CASE_PAUSE') | translate">
+                        <svg *ngIf="!paused()" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                        <svg *ngIf="paused()" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
                 </div>
 
+                <dl class="story">
+                    <div>
+                        <dt>{{ 'PROJECTS_SECTION.CASE_PROBLEM' | translate }}</dt>
+                        <dd>{{ caseKey(p, 'PROBLEM') | translate }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'PROJECTS_SECTION.CASE_BUILT' | translate }}</dt>
+                        <dd>{{ caseKey(p, 'BUILT') | translate }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'PROJECTS_SECTION.CASE_RESULT' | translate }}</dt>
+                        <dd>{{ caseKey(p, 'RESULT') | translate }}</dd>
+                    </div>
+                </dl>
+
+                <div class="stack">
+                    <span class="visually-hidden">{{ 'PROJECTS_SECTION.CASE_STACK' | translate }}</span>
+                    <app-tech-badge *ngFor="let t of p.stack" [name]="t"></app-tech-badge>
+                </div>
             </article>
-
-            <p *ngIf="visible().length === 0" class="p-empty">
-                {{ 'PROJECTS_SECTION.EMPTY' | translate }}
-            </p>
         </div>
     </div>
 </section>
