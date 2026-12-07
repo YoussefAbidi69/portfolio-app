@@ -1,40 +1,43 @@
-<section id="experience" class="experience section-alt" appScrollReveal>
+<section id="experience" class="experience section-alt">
     <div class="container">
-        <app-section-heading
-            [title]="'EXPERIENCE.TITLE' | translate"
-            [intro]="'EXPERIENCE.INTRO' | translate">
-        </app-section-heading>
+        <div class="section-head">
+            <h2 class="title">{{ 'EXPERIENCE.TITLE' | translate }}</h2>
+            <p class="intro">{{ 'EXPERIENCE.INTRO' | translate }}</p>
+        </div>
 
-        <ol class="timeline" *ngIf="experiences$ | async as exps">
-            <li class="tl-item" *ngFor="let exp of exps">
-                <span class="tl-marker" [class.current]="exp.current" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
-                </span>
+        <ol class="jobs" *ngIf="experiences$ | async as exps">
+            <li class="job" *ngFor="let exp of exps">
+                <p class="job-meta">
+                    <span>{{ exp.period | translate }}</span>
+                    <span *ngIf="exp.current" class="now">{{ 'EXPERIENCE.CURRENT' | translate }}</span>
+                </p>
+                <h3 class="job-role">{{ exp.role | translate }}</h3>
+                <p class="job-company">{{ exp.company | translate }}</p>
+                <p class="job-desc">{{ exp.description | translate }}</p>
 
-                <div class="tl-card card">
-                    <div class="tl-head">
-                        <div>
-                            <h3 class="tl-role">{{ exp.role | translate }}</h3>
-                            <p class="tl-company">
-                                <a *ngIf="exp.companyUrl; else plainCompany" [href]="exp.companyUrl" target="_blank" rel="noopener" class="link">{{ exp.company | translate }}</a>
-                                <ng-template #plainCompany>{{ exp.company | translate }}</ng-template>
-                            </p>
-                        </div>
-                        <span class="tl-period">{{ exp.period | translate }}</span>
-                    </div>
+                <ul class="job-tools" [attr.aria-label]="'EXPERIENCE.STACK' | translate">
+                    <li *ngFor="let t of exp.stack" [title]="t">
+                        <app-tech-icon [name]="t" [size]="32"></app-tech-icon>
+                        <span class="visually-hidden">{{ t }}</span>
+                    </li>
+                </ul>
 
-                    <p class="tl-desc">{{ exp.description | translate }}</p>
-
-                    <div class="tl-stack">
-                        <app-tech-badge *ngFor="let t of exp.stack" [name]="t"></app-tech-badge>
-                    </div>
-
-                    <a *ngIf="exp.links?.github" [href]="exp.links?.github" target="_blank" rel="noopener" class="link tl-repo">
-                        {{ 'PROJECTS_SECTION.CTA_CODE' | translate }}
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                <div class="job-links">
+                    <button *ngIf="exp.project" type="button" class="link link-btn" (click)="focus.open(exp.project)">
+                        {{ 'EXPERIENCE.CASE' | translate }}<span aria-hidden="true"> ↑</span>
+                    </button>
+                    <a *ngIf="exp.links?.github" [href]="exp.links?.github" target="_blank" rel="noopener" class="link">
+                        {{ 'PROJECTS_SECTION.CASE_CODE' | translate }}<span aria-hidden="true"> ↗</span>
                     </a>
                 </div>
             </li>
         </ol>
+
+        <p class="certs" *ngIf="certs$ | async as certs">
+            <span class="label">{{ 'EXPERIENCE.PREPARING' | translate }}</span>
+            <span class="cert" *ngFor="let c of certs">
+                <app-tech-icon [name]="issuerIcon(c.issuer)" [size]="28"></app-tech-icon>{{ c.name }}
+            </span>
+        </p>
     </div>
 </section>

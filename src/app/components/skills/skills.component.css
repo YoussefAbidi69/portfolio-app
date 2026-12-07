@@ -1,58 +1,60 @@
-.groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
-}
+.groups { border-top: 1px solid var(--line); }
 
+/* one ruled row per group: the name at the left, its tools across */
 .group {
-    padding: 24px;
-    transition: box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
 }
 
-.group:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-}
-
-.group-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin-bottom: 18px;
-}
-
-.skill-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.skill {
+.group-head {
     display: flex;
     align-items: center;
     gap: 12px;
+    align-self: start;
+    min-height: 52px;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
 }
 
-.skill-text {
+.cat-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    color: var(--accent-text);
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+    gap: 8px;
+}
+
+.tool {
     display: flex;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.3;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 12px 8px 8px;
+    border-radius: var(--radius-md);
+    transition: background-color 0.2s;
 }
+.tool:hover { background: var(--surface-2); }
 
-.skill-name {
-    font-size: 0.95rem;
-    font-weight: 600;
+.tool-name {
     color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 0.975rem;
+    line-height: 1.3;
+    min-width: 0;
 }
 
-.skill-level {
-    font-size: 0.8rem;
-    color: var(--faint);
+@media (max-width: 860px) {
+    .group { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+    .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.skill-level[data-level="advanced"] { color: var(--accent); font-weight: 600; }
-.skill-level[data-level="intermediate"] { color: var(--slate); }

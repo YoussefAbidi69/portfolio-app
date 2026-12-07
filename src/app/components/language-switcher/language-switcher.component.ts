@@ -8,41 +8,46 @@ import { TranslateService } from '@ngx-translate/core';
     standalone: true,
     imports: [CommonModule],
     template: `
-        <div class="lang">
-            <button
+        <div class="lang" role="group" aria-label="Language">
+            <button type="button"
                 *ngFor="let l of langs"
                 class="lang-btn"
-                [class.active]="current() === l"
-                (click)="switch(l)"
-                [attr.aria-label]="'Switch to ' + l">
-                {{ l.toUpperCase() }}
+                [class.active]="current() === l.code"
+                [attr.aria-pressed]="current() === l.code"
+                [attr.lang]="l.code"
+                [attr.aria-label]="l.name"
+                (click)="switch(l.code)">
+                {{ l.code.toUpperCase() }}
             </button>
         </div>
     `,
     styles: [`
-        .lang {
-            display: flex;
-            gap: 4px;
-            font-family: var(--font-mono);
-        }
+        .lang { display: flex; gap: 2px; font-family: var(--font-mono); }
         .lang-btn {
-            background: none;
+            min-width: 40px;
+            min-height: 44px;
+            padding: 0 8px;
             border: none;
-            color: var(--text-faint);
-            font-size: 0.7rem;
-            padding: 4px 6px;
-            cursor: pointer;
+            border-radius: var(--radius-sm);
+            background: none;
+            color: var(--faint);
             font-family: inherit;
-            transition: color 0.2s;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: color 0.2s, background-color 0.2s;
         }
-        .lang-btn:hover { color: var(--text-primary); }
-        .lang-btn.active { color: var(--text-primary); background: var(--border-subtle); border-radius: 4px; }
+        .lang-btn:hover { color: var(--ink); }
+        .lang-btn.active { color: var(--ink); background: var(--surface-2); }
     `]
 })
 export class LanguageSwitcherComponent {
     private translate = inject(TranslateService);
-    langs = ['fr', 'en', 'de'];
-    current = signal(this.translate.currentLang || this.translate.defaultLang || 'fr');
+    langs = [{ code: 'en', name: 'English' }, { code: 'fr', name: 'Français' }, { code: 'de', name: 'Deutsch' }];
+    current = signal(this.translate.currentLang || this.translate.defaultLang || 'en');
+
+    constructor() {
+        this.translate.onLangChange.subscribe(e => this.current.set(e.lang));
+    }
 
     switch(l: string): void {
         this.translate.use(l);

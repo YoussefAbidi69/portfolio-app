@@ -43,6 +43,7 @@ export interface Experience {
         demo?: string;
     };
     current?: boolean;
+    project?: string;        // id of the case study in projects.json
 }
 
 export interface Project {

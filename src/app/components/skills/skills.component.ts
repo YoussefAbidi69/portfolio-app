@@ -5,14 +5,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { PortfolioService } from '../../services/portfolio.service';
 import { SectionHeadingComponent } from '../section-heading/section-heading.component';
 import { TechIconComponent } from '../tech-icon/tech-icon.component';
-import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 import { TranslateService } from '@ngx-translate/core';
 import { map, combineLatest } from 'rxjs';
 
 @Component({
     selector: 'app-skills',
     standalone: true,
-    imports: [CommonModule, AsyncPipe, TranslateModule, SectionHeadingComponent, TechIconComponent, ScrollRevealDirective],
+    imports: [CommonModule, AsyncPipe, TranslateModule, SectionHeadingComponent, TechIconComponent],
     templateUrl: './skills.component.html',
     styleUrl: './skills.component.css'
 })
@@ -38,13 +37,13 @@ export class SkillsComponent {
     }
 
     iconPaths: Record<string, string> = {
-        cloud:     'M17.5 19a2.5 2.5 0 0 0 0-5h-11a2.5 2.5 0 0 0 0 5h11ZM12 14a6 6 0 1 1 6-6',
-        code:      'M16 18l6-6-6-6 M8 6l-6 6 6 6',
-        container: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-        pipeline:  'M4 6h6a3 3 0 013 3v6a3 3 0 003 3h4 M4 12h8',
+        cloud:     'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z',
+        code:      'M16 18l6-6-6-6M8 6l-6 6 6 6',
+        container: 'M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8',
+        pipeline:  'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 9a9 9 0 0 1-9 9',
         activity:  'M22 12h-4l-3 9L9 3l-3 9H2',
-        terminal:  'M4 17l6-6-6-6 M12 19h8',
-        server:    'M22 2H2v8h20V2zM22 14H2v8h20v-8zM6 6h.01M6 18h.01',
-        monitor:   'M2 3h20v14H2zM8 21h8M12 17v4'
+        terminal:  'M4 17l6-6-6-6M12 19h8',
+        server:    'M4 3h16v7H4zM4 14h16v7H4zM8 6.5h.01M8 17.5h.01',
+        monitor:   'M3 4h18v12H3zM8 20h8M12 16v4'
     };
 }

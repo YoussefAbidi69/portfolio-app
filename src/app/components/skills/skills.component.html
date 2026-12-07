@@ -1,20 +1,22 @@
-<section id="stack" class="skills section-alt" appScrollReveal>
+<section id="stack" class="skills">
     <div class="container">
-        <app-section-heading
-            [title]="'SKILLS.TITLE' | translate"
-            [intro]="'SKILLS.INTRO' | translate">
-        </app-section-heading>
+        <div class="section-head">
+            <h2 class="title">{{ 'SKILLS.TITLE' | translate }}</h2>
+            <p class="intro">{{ 'SKILLS.INTRO' | translate }}</p>
+        </div>
 
         <div class="groups" *ngIf="skills$ | async as categories">
-            <div class="group card" *ngFor="let c of categories">
-                <h3 class="group-title">{{ c.title | translate }}</h3>
-                <ul class="skill-list">
-                    <li *ngFor="let s of c.skills" class="skill">
-                        <app-tech-icon [name]="s.name" [size]="40"></app-tech-icon>
-                        <div class="skill-text">
-                            <span class="skill-name">{{ s.name }}</span>
-                            <span class="skill-level" [attr.data-level]="s.level || 'beginner'">{{ levelKey(s.level) | translate }}</span>
-                        </div>
+            <div class="group" *ngFor="let c of categories">
+                <h3 class="group-head">
+                    <span class="cat-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="iconPaths[c.icon] || iconPaths['code']"/></svg>
+                    </span>
+                    {{ c.title | translate }}
+                </h3>
+                <ul class="tools">
+                    <li *ngFor="let s of c.skills" class="tool">
+                        <app-tech-icon [name]="s.name" [size]="36"></app-tech-icon>
+                        <span class="tool-name">{{ s.name }}</span>
                     </li>
                 </ul>
             </div>

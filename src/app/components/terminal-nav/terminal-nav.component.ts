@@ -403,7 +403,7 @@ export class TerminalNavComponent implements OnInit, AfterViewChecked {
                     { type: 'muted',  text: 'skills              → navigate to skills' },
                     { type: 'muted',  text: 'projects            → navigate to projects' },
                     { type: 'muted',  text: 'experience          → navigate to experience' },
-                    { type: 'muted',  text: 'certifications      → navigate to certifications' },
+                    { type: 'muted',  text: 'certifications      → exams in preparation (experience)' },
                     { type: 'muted',  text: 'contact             → navigate to contact' },
                     { type: 'muted',  text: 'cat profile.yaml    → show profile details' },
                     { type: 'muted',  text: 'open github         → open GitHub profile' },
@@ -433,13 +433,13 @@ export class TerminalNavComponent implements OnInit, AfterViewChecked {
                     { type: 'output', text: '  /stack         tech skills' },
                     { type: 'output', text: '  /experience    work history' },
                     { type: 'output', text: '  /projects      selected projects' },
-                    { type: 'output', text: '  /certifications certifications' },
+                    { type: 'output', text: '  /experience     certifications in preparation' },
                     { type: 'output', text: '  /contact       get in touch' },
                 ]);
                 break;
 
             case 'home':
-                this.navigate('#home', 'Navigating to home...');
+                this.navigate('#top', 'Navigating to home...');
                 break;
             case 'skills':
             case 'cd skills':
@@ -455,7 +455,7 @@ export class TerminalNavComponent implements OnInit, AfterViewChecked {
                 break;
             case 'certifications':
             case 'cd certifications':
-                this.navigate('#certifications', 'Navigating to certifications...');
+                this.navigate('#experience', 'Certifications in preparation are listed under experience...');
                 break;
             case 'contact':
             case 'cd contact':
