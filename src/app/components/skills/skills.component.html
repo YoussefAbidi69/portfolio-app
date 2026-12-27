@@ -1,25 +1,9 @@
-<section id="stack" class="skills">
-    <div class="container">
-        <div class="section-head">
-            <h2 class="title">{{ 'SKILLS.TITLE' | translate }}</h2>
-            <p class="intro">{{ 'SKILLS.INTRO' | translate }}</p>
-        </div>
-
-        <div class="groups" *ngIf="skills$ | async as categories">
-            <div class="group" *ngFor="let c of categories">
-                <h3 class="group-head">
-                    <span class="cat-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="iconPaths[c.icon] || iconPaths['code']"/></svg>
-                    </span>
-                    {{ c.title | translate }}
-                </h3>
-                <ul class="tools">
-                    <li *ngFor="let s of c.skills" class="tool">
-                        <app-tech-icon [name]="s.name" [size]="36"></app-tech-icon>
-                        <span class="tool-name">{{ s.name }}</span>
-                    </li>
-                </ul>
-            </div>
+<div id="stack" *ngIf="skills$ | async as categories">
+    <div class="vo-head"><app-heading [tag]="'SKILLS.TITLE' | translate" [title]="'SKILLS.HEAD' | translate"></app-heading></div>
+    <div class="groups">
+        <div class="vo-card" *ngFor="let c of categories">
+            <h3 class="card-title">{{ c.title | translate }}</h3>
+            <ul class="tags"><li *ngFor="let s of c.skills"><app-tech-badge [name]="s.name"></app-tech-badge></li></ul>
         </div>
     </div>
-</section>
+</div>

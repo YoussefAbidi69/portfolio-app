@@ -1,13 +1,12 @@
-<div class="close" *ngIf="profile$ | async as profile">
-    <div class="container">
-        <div class="close-head">
-            <h2 class="close-title">{{ 'CONTACT.TITLE' | translate }}</h2>
-            <p class="close-text">{{ 'CONTACT.TEXT' | translate }}</p>
-        </div>
-        <a class="big-btn" [href]="'mailto:' + profile.email">
-            <span>{{ 'HERO.CTA_CONTACT' | translate }}</span>
-            <span class="big-mail">{{ profile.email }}</span>
-            <svg class="big-arrow" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-    </div>
+<div id="contact" class="vo-panel" *ngIf="profile$ | async as profile">
+    <app-heading [big]="true" [tag]="'NAV.CONTACT' | translate" [title]="'CONTACT.TITLE' | translate">
+        <p class="body-lg">{{ 'CONTACT.TEXT' | translate }}</p>
+        <a class="vo-btn vo-btn-primary button-label" [href]="'mailto:' + profile.email"><span>{{ 'CONTACT.CTA_EMAIL' | translate }}</span><app-icon name="arrow-right"></app-icon></a>
+    </app-heading>
+    <ul>
+        <li><span class="vo-disc"><app-icon name="mail" [size]="20"></app-icon></span><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></li>
+        <li><span class="vo-disc"><app-icon name="linkedin" [size]="20"></app-icon></span><a [href]="profile.social.linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><span class="vo-disc"><app-icon name="github" [size]="20"></app-icon></span><a [href]="profile.social.github" target="_blank" rel="noopener">GitHub</a></li>
+        <li><span class="vo-disc"><app-icon name="map-pin" [size]="20"></app-icon></span>{{ profile.location }}</li>
+    </ul>
 </div>

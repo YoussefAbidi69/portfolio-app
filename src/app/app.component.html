@@ -1,16 +1,25 @@
-<div class="app-content">
-    <app-header></app-header>
+<app-header></app-header>
 
-    <main id="main" tabindex="-1">
+<main id="main" tabindex="-1">
+    <section appBand id="top" [theme]="theme.name()" [lines]="true" [blobs]="true">
         <app-hero></app-hero>
+        <app-about></app-about>
+    </section>
+    <section appBand edge="wave" [theme]="theme.other()" [lines]="true">
         <app-projects></app-projects>
+    </section>
+    <section appBand edge="wave" [flip]="true" [theme]="theme.name()" [lines]="true">
+        <app-process></app-process>
         <app-skills></app-skills>
+    </section>
+    <section appBand edge="wave" [theme]="theme.other()">
         <app-experience></app-experience>
-    </main>
-
-    <footer class="closing" id="contact">
+    </section>
+    <section appBand edge="wave" [flip]="true" [theme]="theme.name()" [last]="true">
         <app-contact></app-contact>
-        <app-footer></app-footer>
-    </footer>
-    <app-back-to-top></app-back-to-top>
-</div>
+    </section>
+</main>
+
+<footer appBand edge="round" theme="dark" [raised]="theme.isDark()">
+    <app-footer></app-footer>
+</footer>

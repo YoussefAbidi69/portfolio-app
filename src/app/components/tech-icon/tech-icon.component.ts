@@ -12,13 +12,14 @@ import { TECH_ICONS } from '../../data/tech-icons';
     template: `
         <span class="ti"
               [class.dark-brand]="info().dark"
+              [class.plain]="plain"
               [style.--brand]="info().color"
               [style.width.px]="size"
               [style.height.px]="size"
               [attr.title]="showTitle ? name : null"
               aria-hidden="true">
             <span *ngIf="info().icon" class="ti-logo" [style.--src]="'url(assets/icons/' + info().icon + '.svg)'"></span>
-            <span *ngIf="!info().icon" class="ti-text" [style.font-size.px]="size * 0.34">{{ info().text }}</span>
+            <span *ngIf="!info().icon" class="ti-text" [style.font-size.px]="size * (plain ? 0.7 : 0.34)">{{ info().text }}</span>
         </span>
     `,
     styles: [`
@@ -27,32 +28,36 @@ import { TECH_ICONS } from '../../data/tech-icons';
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 22%;
-            background: color-mix(in srgb, var(--brand) 9%, var(--surface));
-            border: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
         }
         .ti-logo {
             width: 56%;
             height: 56%;
-            background: var(--brand);
+            background: color-mix(in srgb, white var(--logo-lift), var(--brand));
             -webkit-mask: var(--src) center / contain no-repeat;
             mask: var(--src) center / contain no-repeat;
         }
         .ti-text {
-            font-weight: 700;
+            font-weight: 750;
             letter-spacing: -0.02em;
-            color: var(--brand);
+            color: color-mix(in srgb, white var(--logo-lift), var(--brand));
         }
-        /* Near-black brand colours would vanish in dark mode */
-        :host-context([data-theme="dark"]) .dark-brand .ti-logo,
-        :host-context([data-theme="dark"]) .dark-brand .ti-text { background-color: var(--ink); color: var(--ink); }
-        :host-context([data-theme="dark"]) .dark-brand { background: var(--line-soft); border-color: var(--line); }
+        /* near-black brand colours would vanish on this ground */
+        .dark-brand .ti-logo { background: var(--text); }
+        .dark-brand .ti-text { color: var(--text); }
+        /* the logo alone, inside a tag */
+        .plain { border: 0; background: none; }
+        .plain .ti-logo { width: 100%; height: 100%; }
     `]
 })
 export class TechIconComponent {
     private nameSig = signal('');
     @Input() size = 36;
     @Input() showTitle = false;
+    /** no tile behind the logo */
+    @Input() plain = false;
     @Input() set name(v: string) { this.nameSig.set(v || ''); }
     get name(): string { return this.nameSig(); }
 

@@ -10,7 +10,8 @@
         "THEME_LIGHT": "Switch to light theme",
         "THEME_DARK": "Switch to dark theme",
         "MENU_OPEN": "Open menu",
-        "MENU_CLOSE": "Close menu"
+        "MENU_CLOSE": "Close menu",
+        "ABOUT": "About"
     },
     "HERO": {
         "BADGE": "OPEN TO OPPORTUNITIES",
@@ -24,7 +25,10 @@
             "TECHNOS": "Technologies",
             "PROJECTS": "Projects",
             "CERTS": "Certifications",
-            "INTERNSHIPS": "Internships"
+            "INTERNSHIPS": "Internships",
+            "K8S": "projects on Kubernetes",
+            "GITOPS": "GitOps platforms",
+            "EXAMS": "Exams in preparation"
         },
         "TERMINAL": {
             "NAME": "name",
@@ -40,7 +44,7 @@
         "HEADLINE": "I build cloud platforms and the pipelines that ship to them.",
         "STATUS": "Open to a final-year internship in cloud & DevOps",
         "CTA_EMAIL": "Email me",
-        "DIAGRAM_TITLE": "How my GitOps platform ships a commit",
+        "DIAGRAM_TITLE": "How my platform ships a *commit*",
         "PIPE": {
             "COMMIT": "Push to Git",
             "BUILD": "Build and test",
@@ -59,7 +63,12 @@
         "CTA_PROJECTS": "View projects",
         "WINDOW_ALT": "Jenkins run of gitops-demo-app: checkout, Kaniko build, push to Docker Hub, Helm values bump, GitOps commit, rollout on Kind, then Argo CD reports Synced and Healthy.",
         "PLAY": "Play the pipeline",
-        "PAUSE": "Pause the pipeline"
+        "PAUSE": "Pause the pipeline",
+        "INTRO": "I study cloud and DevOps engineering at ESPRIT in Tunis. I build pipelines that take a git push to Kubernetes, and the monitoring that watches it run.",
+        "LOOKING": "I’m looking for a final-year (PFE) internship.",
+        "LINE": "I turn commits into",
+        "WORD": "deploys.",
+        "TAG": "Cloud and DevOps student"
     },
     "PROFILE": {
         "ROLE": "Cloud & DevOps Engineer",
@@ -80,7 +89,8 @@
             "ADVANCED": "Daily use",
             "INTERMEDIATE": "Comfortable",
             "BEGINNER": "Learning"
-        }
+        },
+        "HEAD": "Tools I *work* with"
     },
     "EXPERIENCE": {
         "NUM": "/03",
@@ -90,7 +100,8 @@
         "CURRENT": "Current",
         "STACK": "Tools used",
         "CASE": "Read the case study",
-        "PREPARING": "Preparing"
+        "PREPARING": "Preparing",
+        "HEAD": "Two *internships*"
     },
     "EXPERIENCES": {
         "ASE": {
@@ -132,7 +143,9 @@
         "CASE_PAUSE": "Pause the diagram",
         "CASE_PLAY": "Play the diagram",
         "FILTER_LABEL": "Filter projects by type",
-        "FLOW_LABEL": "Architecture, from source to running service"
+        "FLOW_LABEL": "Architecture, from source to running service",
+        "CLOSE": "Close",
+        "HEAD": "What I have *built*"
     },
     "PROJECTS": {
         "PI_CLOUD": {
@@ -140,28 +153,32 @@
             "DESC": "End-to-end private cloud deployment: IaaS with OpenStack, Ansible automation, Kubernetes orchestration, and a full-stack app (TrustedWork) with Spring Boot + Angular and AI integration.",
             "PROBLEM": "Run a full application on a private cloud we installed ourselves, instead of on a public provider.",
             "BUILT": "An OpenStack IaaS set up with Ansible, a Kubernetes cluster on top of it, and TrustedWork, a Spring Boot and Angular app with an AI feature, deployed there in Docker containers.",
-            "RESULT": "TrustedWork runs end to end on infrastructure the team installed and automated, from the virtual machines to the containers."
+            "RESULT": "TrustedWork runs end to end on infrastructure the team installed and automated, from the virtual machines to the containers.",
+            "SHORT": "Private cloud"
         },
         "ASE_VISITOR": {
             "TITLE": "Visitor Management System",
             "DESC": "Autonomous visitor-management web app with barcode & RFID integration, digital traceability, PDF/CSV reporting, and an admin dashboard.",
             "PROBLEM": "ASE needed visitors checked in and traced digitally, with reports an admin could pull.",
             "BUILT": "An Angular and Spring Boot app on MySQL that reads barcodes and RFID badges at check-in, keeps a trace of each visit, and exports PDF and CSV reports from an admin dashboard.",
-            "RESULT": "Delivered during my internship as a working platform: check-in by badge, a visit history and exportable reports."
+            "RESULT": "Delivered during my internship as a working platform: check-in by badge, a visit history and exportable reports.",
+            "SHORT": "Visitor check-in"
         },
         "GAMEMASTER": {
             "TITLE": "GameMasterFX — E-sport platform",
             "DESC": "Full web + desktop application to manage an E-sport service: tournaments, players, stats.",
             "PROBLEM": "Organisers of e-sports events needed one place to manage tournaments, teams and players.",
             "BUILT": "A Symfony 6 web app and a JavaFX desktop app on one MySQL database, covering tournaments, players and their stats.",
-            "RESULT": "The web and desktop apps work on the same data, so an organiser can use either one."
+            "RESULT": "The web and desktop apps work on the same data, so an organiser can use either one.",
+            "SHORT": "E-sports manager"
         },
         "QT": {
             "TITLE": "Qt factory manager",
             "DESC": "Qt application for factory management with an interactive mockup and Arduino integration.",
             "PROBLEM": "Manage a factory from a desktop tool connected to real hardware, not only to a database.",
             "BUILT": "A Qt and C++ application with an interactive mock-up of the factory, connected to an Arduino board.",
-            "RESULT": "The app and the Arduino board work together in one demo, from the screen to the hardware."
+            "RESULT": "The app and the Arduino board work together in one demo, from the screen to the hardware.",
+            "SHORT": "Factory manager"
         },
         "WEBAPP": {
             "TITLE": "Management web app",
@@ -172,14 +189,17 @@
             "DESC": "Designed and implemented an end-to-end DevOps & GitOps platform featuring automated CI/CD with Jenkins and Kaniko, GitOps deployments with Argo CD, Kubernetes orchestration using Kind and Helm, NGINX Ingress, Prometheus & Grafana monitoring, and Alertmanager email notifications. Every Git push automatically builds, deploys,   monitors, and updates the application through a fully automated pipeline.",
             "PROBLEM": "Shipping a change meant building, pushing and deploying by hand, with no view of what was running in the cluster.",
             "BUILT": "A Jenkins pipeline running as a Kubernetes agent on a Kind cluster. Kaniko builds the image without Docker-in-Docker, pushes it to Docker Hub and bumps the tag in the Helm values of a GitOps repo. Argo CD syncs the cluster behind NGINX Ingress; Prometheus, Grafana and Alertmanager watch it.",
-            "RESULT": "A git push reaches the cluster with no manual step, and Alertmanager emails an alert when something breaks. The whole platform rebuilds locally from the repo."
+            "RESULT": "A git push reaches the cluster with no manual step, and Alertmanager emails an alert when something breaks. The whole platform rebuilds locally from the repo.",
+            "SHORT": "GitOps platform",
+            "SHOT_ALT": "Argo CD showing gitops-demo healthy and synced, with the last image tag committed by Jenkins"
         },
         "ECOMMERCE_GITOPS_AZURE": {
             "TITLE": "E-commerce DevOps & GitOps on Azure",
             "DESC": "Developed a cloud-native e-commerce platform using Azure services, with automated CI/CD pipelines, GitOps deployments, and comprehensive monitoring and alerting.",
             "PROBLEM": "Eight microservices, PostgreSQL, MongoDB and Kafka had to come up in the right order, and every manual kubectl apply drifted from what was in git.",
             "BUILT": "A GitOps repo that Argo CD reads as an App of Apps: platform, data and app in sync waves. CloudNativePG with PgBouncer, Kafka through Strimzi, MongoDB, Traefik and cert-manager on a kubeadm cluster on Azure. GitLab CI builds each image, pushes it and bumps its tag with Kustomize.",
-            "RESULT": "Every commit on main is reconciled to the cluster automatically. Data and app heal themselves and prune what was removed; namespaces and storage classes are never pruned by accident."
+            "RESULT": "Every commit on main is reconciled to the cluster automatically. Data and app heal themselves and prune what was removed; namespaces and storage classes are never pruned by accident.",
+            "SHORT": "E-commerce on Azure"
         }
     },
     "CERTIFICATIONS_SECTION": {
@@ -199,7 +219,7 @@
     },
     "CONTACT": {
         "NUM": "/06",
-        "TITLE": "Hiring a cloud or DevOps intern?",
+        "TITLE": "Hiring a cloud or DevOps *intern?*",
         "TEXT": "I’m looking for a final-year (PFE) internship. Email is the fastest way to reach me.",
         "CTA_EMAIL": "Send me an email",
         "CTA_LINKEDIN": "LinkedIn",
@@ -212,6 +232,42 @@
     "FOOTER": {
         "BUILT_WITH": "Built with Angular",
         "COPYRIGHT": "© 2026 Youssef Abidi",
-        "TAGLINE": "Cloud and DevOps engineering student, ESPRIT, Tunis"
+        "TAGLINE": "Cloud and DevOps engineering student, ESPRIT, Tunis",
+        "TOP": "Back to top"
+    },
+    "ABOUT": {
+        "TITLE": "About me",
+        "TEXT": "I’ve done two internships: web development at ASE, then DevOps and cloud at Excellia, where I worked on Azure. Next I want to join a cloud, DevOps or platform team for my final-year project.",
+        "CERTS": "Certifications I’m preparing for",
+        "HEAD": "From web to *cloud*"
+    },
+    "PROCESS": {
+        "COMMIT": {
+            "NAME": "Commit",
+            "TEXT": "A push to main starts the Jenkins pipeline."
+        },
+        "BUILD": {
+            "NAME": "Build",
+            "TEXT": "Kaniko builds the image, with no Docker daemon."
+        },
+        "PUSH": {
+            "NAME": "Push",
+            "TEXT": "The image goes to Docker Hub."
+        },
+        "UPDATE": {
+            "NAME": "Update",
+            "TEXT": "Jenkins writes the new tag in the Helm values of the GitOps repo."
+        },
+        "SYNC": {
+            "NAME": "Sync",
+            "TEXT": "Argo CD puts it on the cluster."
+        },
+        "WATCH": {
+            "NAME": "Watch",
+            "TEXT": "Prometheus and Grafana follow it, and Alertmanager sends an email when something breaks."
+        },
+        "SHOT_ALT": "Grafana dashboard with CPU, memory and resource counts for the cluster",
+        "CAPTION": "The same cluster in Grafana.",
+        "EYEBROW": "From commit to cluster"
     }
 }

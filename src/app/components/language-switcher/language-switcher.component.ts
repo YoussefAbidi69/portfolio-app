@@ -22,22 +22,21 @@ import { TranslateService } from '@ngx-translate/core';
         </div>
     `,
     styles: [`
-        .lang { display: flex; gap: 2px; font-family: var(--font-mono); }
+        .lang { display: flex; }
         .lang-btn {
-            min-width: 40px;
+            min-width: 36px;
             min-height: 44px;
-            padding: 0 8px;
+            padding: 0 6px;
             border: none;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-full);
             background: none;
-            color: var(--faint);
-            font-family: inherit;
-            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font: 600 13px/16px var(--font-body);
             cursor: pointer;
-            transition: color 0.2s, background-color 0.2s;
+            transition: color 0.16s ease-out;
         }
-        .lang-btn:hover { color: var(--ink); }
-        .lang-btn.active { color: var(--ink); background: var(--surface-2); }
+        .lang-btn:hover { color: var(--text); }
+        .lang-btn.active { color: var(--accent-text); }
     `]
 })
 export class LanguageSwitcherComponent {

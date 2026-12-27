@@ -9,7 +9,10 @@ import { ExperienceComponent } from './components/experience/experience.componen
 import { ProjectsComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { BackToTopComponent } from './components/back-to-top/back-to-top.component';
+import { AboutComponent } from './components/about/about.component';
+import { ProcessComponent } from './components/process/process.component';
+import { BandComponent } from './components/band/band.component';
+import { ThemeService } from './services/theme.service';
 
 @Component({
     selector: 'app-root',
@@ -23,12 +26,15 @@ import { BackToTopComponent } from './components/back-to-top/back-to-top.compone
         ProjectsComponent,
         ContactComponent,
         FooterComponent,
-        BackToTopComponent
+        AboutComponent,
+        ProcessComponent,
+        BandComponent
     ],
     templateUrl: './app.component.html'
 })
 export class AppComponent {
     private translate = inject(TranslateService);
+    theme = inject(ThemeService);
 
     constructor() {
         this.translate.addLangs(['en', 'fr', 'de']);
