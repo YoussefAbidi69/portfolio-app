@@ -1,0 +1,9 @@
+<div id="about" class="vo-split">
+    <app-heading [tag]="'ABOUT.TITLE' | translate" [title]="'ABOUT.HEAD' | translate"><p class="body-lg">{{ 'ABOUT.TEXT' | translate }}</p></app-heading>
+    <div *ngIf="certs$ | async as certs">
+        <h3 class="card-title">{{ 'ABOUT.CERTS' | translate }}</h3>
+        <ul class="vo-grid">
+            <li class="vo-card" *ngFor="let c of certs"><app-tech-icon [name]="issuerIcon(c.issuer)" [size]="52"></app-tech-icon><b class="card-title">{{ c.name }}</b></li>
+        </ul>
+    </div>
+</div>

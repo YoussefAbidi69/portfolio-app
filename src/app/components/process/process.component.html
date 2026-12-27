@@ -1,0 +1,13 @@
+<div id="process" class="vo-split">
+    <app-heading [tag]="'PROCESS.EYEBROW' | translate" [title]="'HERO.DIAGRAM_TITLE' | translate">
+        <a class="vo-btn vo-btn-secondary button-label" href="https://github.com/YoussefAbidi69/gitops-demo-app" target="_blank" rel="noopener"><span>{{ 'PROJECTS_SECTION.CASE_CODE' | translate }}</span><app-icon name="arrow-right"></app-icon></a>
+    </app-heading>
+    <ol class="vo-grid">
+        <li class="vo-card vo-service" *ngFor="let s of steps; let i = index">
+            <app-tech-icon [name]="s.icon" [size]="48"></app-tech-icon>
+            <span class="n label" aria-hidden="true">{{ i + 1 }}/{{ steps.length }}</span>
+            <h3 class="card-title">{{ 'PROCESS.' + s.key + '.NAME' | translate }}</h3>
+            <p>{{ 'PROCESS.' + s.key + '.TEXT' | translate }}</p>
+        </li>
+    </ol>
+</div>

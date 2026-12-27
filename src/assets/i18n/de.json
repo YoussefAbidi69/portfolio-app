@@ -10,7 +10,8 @@
         "THEME_LIGHT": "Zum hellen Design wechseln",
         "THEME_DARK": "Zum dunklen Design wechseln",
         "MENU_OPEN": "Menü öffnen",
-        "MENU_CLOSE": "Menü schließen"
+        "MENU_CLOSE": "Menü schließen",
+        "ABOUT": "Über mich"
     },
     "HERO": {
         "BADGE": "OFFEN FÜR CHANCEN",
@@ -24,7 +25,10 @@
             "TECHNOS": "Technologien",
             "PROJECTS": "Projekte",
             "CERTS": "Zertifikate",
-            "INTERNSHIPS": "Praktika"
+            "INTERNSHIPS": "Praktika",
+            "K8S": "Projekte auf Kubernetes",
+            "GITOPS": "GitOps-Plattformen",
+            "EXAMS": "Zertifikate in Arbeit"
         },
         "TERMINAL": {
             "NAME": "Name",
@@ -40,7 +44,7 @@
         "HEADLINE": "Ich baue Cloud-Plattformen und die Pipelines, die darauf ausliefern.",
         "STATUS": "Offen für ein Abschlusspraktikum in Cloud & DevOps",
         "CTA_EMAIL": "E-Mail schreiben",
-        "DIAGRAM_TITLE": "Wie meine GitOps-Plattform einen Commit ausliefert",
+        "DIAGRAM_TITLE": "Wie meine Plattform einen *Commit* ausliefert",
         "PIPE": {
             "COMMIT": "Push nach Git",
             "BUILD": "Build und Tests",
@@ -59,7 +63,12 @@
         "CTA_PROJECTS": "Projekte ansehen",
         "WINDOW_ALT": "Jenkins-Lauf von gitops-demo-app: Checkout, Kaniko-Build, Push zu Docker Hub, Helm-Values-Update, GitOps-Commit, Rollout auf Kind, danach meldet Argo CD Synced und Healthy.",
         "PLAY": "Pipeline abspielen",
-        "PAUSE": "Pipeline anhalten"
+        "PAUSE": "Pipeline anhalten",
+        "INTRO": "Ich studiere Cloud- und DevOps-Engineering an der ESPRIT in Tunis. Ich baue Pipelines, die einen git push bis Kubernetes bringen, und das Monitoring, das den Betrieb überwacht.",
+        "LOOKING": "Ich suche ein Abschlusspraktikum (PFE).",
+        "LINE": "Ich mache aus Commits",
+        "WORD": "Deployments.",
+        "TAG": "Cloud- und DevOps-Student"
     },
     "PROFILE": {
         "ROLE": "Cloud & DevOps Engineer",
@@ -80,7 +89,8 @@
             "ADVANCED": "Täglich im Einsatz",
             "INTERMEDIATE": "Sicher",
             "BEGINNER": "Am Lernen"
-        }
+        },
+        "HEAD": "Womit ich *arbeite*"
     },
     "EXPERIENCE": {
         "NUM": "/03",
@@ -90,7 +100,8 @@
         "CURRENT": "Aktuell",
         "STACK": "Eingesetzte Tools",
         "CASE": "Fallstudie lesen",
-        "PREPARING": "In Vorbereitung"
+        "PREPARING": "In Vorbereitung",
+        "HEAD": "Zwei *Praktika*"
     },
     "EXPERIENCES": {
         "ASE": {
@@ -102,7 +113,7 @@
         "EXCELLIA": {
             "ROLE": "Praktikant DevOps & Cloud",
             "COMPANY": "Excellia",
-            "PERIOD": "Juni — Aug. 2026",
+            "PERIOD": "Juli — Aug. 2026",
             "DESC": "Entwicklung einer cloud-nativen E-Commerce-Plattform unter Verwendung von Azure-Diensten, einschließlich automatisierter CI/CD-Pipelines, GitOps-Bereitstellungen und umfassender Überwachung und Warnungen."
         }
     },
@@ -132,7 +143,9 @@
         "CASE_PAUSE": "Diagramm anhalten",
         "CASE_PLAY": "Diagramm abspielen",
         "FILTER_LABEL": "Projekte nach Typ filtern",
-        "FLOW_LABEL": "Architektur, vom Code bis zum laufenden Dienst"
+        "FLOW_LABEL": "Architektur, vom Code bis zum laufenden Dienst",
+        "CLOSE": "Schließen",
+        "HEAD": "Was ich *gebaut* habe"
     },
     "PROJECTS": {
         "GAMEMASTER": {
@@ -140,14 +153,16 @@
             "DESC": "Web- und Desktop-Anwendung für das Management eines E-Sport-Service: Turniere, Spieler, Statistiken.",
             "PROBLEM": "Veranstalter von E-Sport-Events brauchten einen Ort für Turniere, Teams und Spieler.",
             "BUILT": "Eine Symfony-6-Web-App und eine JavaFX-Desktop-App auf einer gemeinsamen MySQL-Datenbank, für Turniere, Spieler und ihre Statistiken.",
-            "RESULT": "Web- und Desktop-App arbeiten mit denselben Daten, Veranstalter können also beide nutzen."
+            "RESULT": "Web- und Desktop-App arbeiten mit denselben Daten, Veranstalter können also beide nutzen.",
+            "SHORT": "E-Sport-Verwaltung"
         },
         "QT": {
             "TITLE": "Qt Fabrikmanager",
             "DESC": "Qt-Anwendung für das Fabrikmanagement mit interaktivem Mockup und Arduino-Integration.",
             "PROBLEM": "Eine Fabrik über ein Desktop-Tool verwalten, das mit echter Hardware verbunden ist, nicht nur mit einer Datenbank.",
             "BUILT": "Eine Qt- und C++-Anwendung mit einem interaktiven Modell der Fabrik, verbunden mit einem Arduino-Board.",
-            "RESULT": "App und Arduino-Board arbeiten in einer Demo zusammen, vom Bildschirm bis zur Hardware."
+            "RESULT": "App und Arduino-Board arbeiten in einer Demo zusammen, vom Bildschirm bis zur Hardware.",
+            "SHORT": "Fabrikverwaltung"
         },
         "WEBAPP": {
             "TITLE": "Management-Webanwendung",
@@ -158,28 +173,33 @@
             "DESC": "Entwicklung und Implementierung einer durchgängigen DevOps- und GitOps-Plattform, einschließlich automatisierter kontinuierlicher Integration und kontinuierlicher Bereitstellung (CI/CD) mit Jenkins und Kaniko, GitOps-Bereitstellungen mit Argo CD, Kubernetes-Orchestrierung mithilfe von Kind und Helm, NGINX Ingress, Überwachung über Prometheus und Grafana sowie E-Mail-Benachrichtigungen über Alertmanager. Jeder Git-Push löst dank einer vollständig automatisierten Pipeline automatisch die Kompilierung, Bereitstellung, Überwachung und Aktualisierung der Anwendung aus. Übersetzt mit DeepL.com (kostenlose Version).",
             "PROBLEM": "Eine Änderung auszuliefern hieß, von Hand zu bauen, zu pushen und zu deployen, ohne Einblick, was im Cluster lief.",
             "BUILT": "Eine Jenkins-Pipeline als Kubernetes-Agent auf einem Kind-Cluster. Kaniko baut das Image ohne Docker-in-Docker, pusht es zu Docker Hub und setzt den Tag in den Helm-Values eines GitOps-Repos. Argo CD synchronisiert den Cluster hinter NGINX Ingress; Prometheus, Grafana und Alertmanager überwachen ihn.",
-            "RESULT": "Ein git push landet ohne manuellen Schritt im Cluster, und Alertmanager schickt eine E-Mail, wenn etwas ausfällt. Die ganze Plattform lässt sich lokal aus dem Repo neu aufbauen."
+            "RESULT": "Ein git push landet ohne manuellen Schritt im Cluster, und Alertmanager schickt eine E-Mail, wenn etwas ausfällt. Die ganze Plattform lässt sich lokal aus dem Repo neu aufbauen.",
+            "SHORT": "GitOps-Plattform",
+            "SHOT_ALT": "Argo CD zeigt gitops-demo gesund und synchronisiert, mit dem letzten von Jenkins committeten Image-Tag"
         },
         "ECOMMERCE_GITOPS_AZURE": {
             "TITLE": "E-commerce DevOps & GitOps auf Azure",
             "DESC": "Entwicklung einer cloud-nativen E-commerce-Plattform unter Verwendung von Azure-Diensten, inklusive automatisierter CI/CD-Pipelines, GitOps-Bereitstellungen und umfassender Überwachung sowie Warnungen.",
-            "PROBLEM": "Acht Microservices, PostgreSQL, MongoDB und Kafka mussten in der richtigen Reihenfolge starten, und jedes manuelle kubectl apply wich von dem ab, was in git stand.",
+            "PROBLEM": "Sieben Microservices, PostgreSQL, MongoDB und Kafka mussten in der richtigen Reihenfolge starten, und jedes manuelle kubectl apply wich von dem ab, was in git stand.",
             "BUILT": "Ein GitOps-Repo, das Argo CD als App of Apps liest: platform, data und app in Sync-Waves. CloudNativePG mit PgBouncer, Kafka über Strimzi, MongoDB, Traefik und cert-manager auf einem kubeadm-Cluster in Azure. GitLab CI baut jedes Image, pusht es und setzt seinen Tag mit Kustomize.",
-            "RESULT": "Jeder Commit auf main wird automatisch in den Cluster übernommen. Data und app heilen sich selbst und entfernen Gelöschtes; Namespaces und StorageClasses werden nie versehentlich gelöscht."
+            "RESULT": "Jeder Commit auf main wird automatisch in den Cluster übernommen. Data und app heilen sich selbst und entfernen Gelöschtes; Namespaces und StorageClasses werden nie versehentlich gelöscht.",
+            "SHORT": "E-Commerce auf Azure"
         },
         "PI_CLOUD": {
             "TITLE": "PI Cloud — Private-Cloud-Plattform",
             "DESC": "Durchgängiges Private-Cloud-Deployment: IaaS mit OpenStack, Automatisierung mit Ansible, Kubernetes-Orchestrierung und eine Full-Stack-App (TrustedWork) mit Spring Boot, Angular und KI-Integration.",
             "PROBLEM": "Eine komplette Anwendung auf einer selbst installierten Private Cloud betreiben statt bei einem Public-Cloud-Anbieter.",
             "BUILT": "Ein OpenStack-IaaS, mit Ansible aufgesetzt, ein Kubernetes-Cluster darauf und TrustedWork, eine Spring-Boot- und Angular-App mit KI-Funktion, dort in Docker-Containern deployt.",
-            "RESULT": "TrustedWork läuft durchgehend auf Infrastruktur, die das Team selbst installiert und automatisiert hat, von den VMs bis zu den Containern."
+            "RESULT": "TrustedWork läuft durchgehend auf Infrastruktur, die das Team selbst installiert und automatisiert hat, von den VMs bis zu den Containern.",
+            "SHORT": "Private Cloud"
         },
         "ASE_VISITOR": {
             "TITLE": "Besuchermanagement-System",
             "DESC": "Autonome Web-App für das Besuchermanagement mit Barcode- und RFID-Integration, digitaler Nachverfolgung, PDF/CSV-Berichten und einem Admin-Dashboard.",
             "PROBLEM": "ASE brauchte eine digitale Erfassung und Nachverfolgung von Besuchern, mit Berichten für die Verwaltung.",
             "BUILT": "Eine Angular- und Spring-Boot-App auf MySQL, die beim Check-in Barcodes und RFID-Badges liest, jeden Besuch protokolliert und PDF- und CSV-Berichte aus einem Admin-Dashboard exportiert.",
-            "RESULT": "Während meines Praktikums als funktionierende Plattform geliefert: Check-in per Badge, Besuchsverlauf und exportierbare Berichte."
+            "RESULT": "Während meines Praktikums als funktionierende Plattform geliefert: Check-in per Badge, Besuchsverlauf und exportierbare Berichte.",
+            "SHORT": "Besucher-Check-in"
         }
     },
     "CERTIFICATIONS_SECTION": {
@@ -199,7 +219,7 @@
     },
     "CONTACT": {
         "NUM": "/06",
-        "TITLE": "Suchen Sie einen Cloud- oder DevOps-Praktikanten?",
+        "TITLE": "Suchen Sie einen Cloud- oder DevOps-*Praktikanten?*",
         "TEXT": "Ich suche ein Abschlusspraktikum (PFE). Per E-Mail erreichen Sie mich am schnellsten.",
         "CTA_EMAIL": "E-Mail schreiben",
         "CTA_LINKEDIN": "LinkedIn",
@@ -207,11 +227,47 @@
         "EMAIL_LABEL": "E-Mail",
         "LOCATION_LABEL": "Standort",
         "AVAIL_LABEL": "Verfügbarkeit",
-        "CTA_CV": "Lebenslauf herunterladen"
+        "CTA_CV": "CV herunterladen"
     },
     "FOOTER": {
         "BUILT_WITH": "Mit Angular gebaut",
         "COPYRIGHT": "© 2026 Youssef Abidi",
-        "TAGLINE": "Student für Cloud- und DevOps-Engineering, ESPRIT, Tunis"
+        "TAGLINE": "Student für Cloud- und DevOps-Engineering, ESPRIT, Tunis",
+        "TOP": "Nach oben"
+    },
+    "ABOUT": {
+        "TITLE": "Über mich",
+        "TEXT": "Zwei Praktika habe ich gemacht: Webentwicklung bei ASE, danach DevOps und Cloud bei Excellia, wo ich mit Azure gearbeitet habe. Für mein Abschlussprojekt möchte ich in ein Cloud-, DevOps- oder Plattform-Team.",
+        "CERTS": "Zertifikate in Vorbereitung",
+        "HEAD": "Vom Web in die *Cloud*"
+    },
+    "PROCESS": {
+        "COMMIT": {
+            "NAME": "Commit",
+            "TEXT": "Ein Push auf main startet die Jenkins-Pipeline."
+        },
+        "BUILD": {
+            "NAME": "Build",
+            "TEXT": "Kaniko baut das Image, ohne Docker-Daemon."
+        },
+        "PUSH": {
+            "NAME": "Push",
+            "TEXT": "Das Image geht zu Docker Hub."
+        },
+        "UPDATE": {
+            "NAME": "Update",
+            "TEXT": "Jenkins schreibt den neuen Tag in die Helm-Values des GitOps-Repos."
+        },
+        "SYNC": {
+            "NAME": "Sync",
+            "TEXT": "Argo CD bringt es auf den Cluster."
+        },
+        "WATCH": {
+            "NAME": "Überwachung",
+            "TEXT": "Prometheus und Grafana beobachten es, und Alertmanager schickt bei Störungen eine E-Mail."
+        },
+        "SHOT_ALT": "Grafana-Dashboard mit CPU, Speicher und Ressourcenzahl des Clusters",
+        "CAPTION": "Derselbe Cluster in Grafana.",
+        "EYEBROW": "Vom Commit zum Cluster"
     }
 }

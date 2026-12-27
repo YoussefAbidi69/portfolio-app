@@ -1,43 +1,13 @@
-<section id="experience" class="experience section-alt">
-    <div class="container">
-        <div class="section-head">
-            <h2 class="title">{{ 'EXPERIENCE.TITLE' | translate }}</h2>
-            <p class="intro">{{ 'EXPERIENCE.INTRO' | translate }}</p>
-        </div>
-
-        <ol class="jobs" *ngIf="experiences$ | async as exps">
-            <li class="job" *ngFor="let exp of exps">
-                <p class="job-meta">
-                    <span>{{ exp.period | translate }}</span>
-                    <span *ngIf="exp.current" class="now">{{ 'EXPERIENCE.CURRENT' | translate }}</span>
-                </p>
-                <h3 class="job-role">{{ exp.role | translate }}</h3>
-                <p class="job-company">{{ exp.company | translate }}</p>
-                <p class="job-desc">{{ exp.description | translate }}</p>
-
-                <ul class="job-tools" [attr.aria-label]="'EXPERIENCE.STACK' | translate">
-                    <li *ngFor="let t of exp.stack" [title]="t">
-                        <app-tech-icon [name]="t" [size]="32"></app-tech-icon>
-                        <span class="visually-hidden">{{ t }}</span>
-                    </li>
-                </ul>
-
-                <div class="job-links">
-                    <button *ngIf="exp.project" type="button" class="link link-btn" (click)="focus.open(exp.project)">
-                        {{ 'EXPERIENCE.CASE' | translate }}<span aria-hidden="true"> ↑</span>
-                    </button>
-                    <a *ngIf="exp.links?.github" [href]="exp.links?.github" target="_blank" rel="noopener" class="link">
-                        {{ 'PROJECTS_SECTION.CASE_CODE' | translate }}<span aria-hidden="true"> ↗</span>
-                    </a>
-                </div>
-            </li>
-        </ol>
-
-        <p class="certs" *ngIf="certs$ | async as certs">
-            <span class="label">{{ 'EXPERIENCE.PREPARING' | translate }}</span>
-            <span class="cert" *ngFor="let c of certs">
-                <app-tech-icon [name]="issuerIcon(c.issuer)" [size]="28"></app-tech-icon>{{ c.name }}
-            </span>
-        </p>
-    </div>
-</section>
+<div id="experience">
+    <div class="vo-head"><app-heading [tag]="'EXPERIENCE.TITLE' | translate" [title]="'EXPERIENCE.HEAD' | translate"></app-heading></div>
+    <ol class="jobs" *ngIf="experiences$ | async as exps">
+        <li class="vo-card" *ngFor="let exp of exps">
+            <p class="when">{{ exp.period | translate }}</p>
+            <h3 class="card-title">{{ exp.role | translate }}</h3>
+            <p class="where">{{ exp.company | translate }}</p>
+            <p class="soft">{{ exp.description | translate }}</p>
+            <ul class="tags" [attr.aria-label]="'EXPERIENCE.STACK' | translate"><li *ngFor="let t of exp.stack"><app-tech-badge [name]="t"></app-tech-badge></li></ul>
+            <button *ngIf="exp.project" type="button" class="vo-btn vo-btn-secondary button-label" (click)="focus.open(exp.project)" aria-haspopup="dialog"><span>{{ 'EXPERIENCE.CASE' | translate }}</span><app-icon name="arrow-right"></app-icon></button>
+        </li>
+    </ol>
+</div>

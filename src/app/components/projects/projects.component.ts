@@ -1,27 +1,27 @@
-import { AfterViewInit, Component, DestroyRef, ElementRef, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, ElementRef, ViewChild, computed, effect, inject, signal, untracked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PortfolioService } from '../../services/portfolio.service';
 import { TechIconComponent } from '../tech-icon/tech-icon.component';
-import { TechBadgeComponent } from '../tech-badge/tech-badge.component';
+import { IconComponent } from '../icon/icon.component';
 import { Project } from '../../models/portfolio.models';
+import { ThemeService } from '../../services/theme.service';
 import { ProjectFocusService } from '../../services/project-focus.service';
+import { HeadingComponent } from '../heading/heading.component';
 
-type Filter = 'all' | 'cloud' | 'devops' | 'web' | 'ai' | 'other';
-
-/** Projects as case studies in one window: the list beside the open project. */
+/** Six project cards; each opens its case study in a dialog. */
 @Component({
     selector: 'app-projects',
     standalone: true,
-    imports: [CommonModule, TranslateModule, TechIconComponent, TechBadgeComponent],
+    imports: [CommonModule, TranslateModule, TechIconComponent, IconComponent, HeadingComponent],
     templateUrl: './projects.component.html',
     styleUrl: './projects.component.css'
 })
-export class ProjectsComponent implements AfterViewInit {
+export class ProjectsComponent {
     private portfolio = inject(PortfolioService);
-    private host = inject(ElementRef<HTMLElement>);
-    private destroyRef = inject(DestroyRef);
+    theme = inject(ThemeService);
+    @ViewChild('dlg') private dlg!: ElementRef<HTMLDialogElement>;
 
     /** DevOps and cloud work first */
     private readonly order = ['devops_gitops_platform', 'ecommerce_gitops_azure', 'pi-cloud', 'ase-visitor', 'gamemasterfx', 'qt-factory'];
@@ -48,101 +48,40 @@ export class ProjectsComponent implements AfterViewInit {
 
     private all = toSignal(this.portfolio.projects$, { initialValue: [] as Project[] });
 
-    private sorted = computed(() => [...this.all()].sort(
-        (a, b) => this.rank(a.id) - this.rank(b.id)));
+    sorted = computed(() => [...this.all()].sort((a, b) => this.rank(a.id) - this.rank(b.id)));
 
-    /** only the categories that hold a project */
-    filters = computed(() => {
-        const cats = new Set(this.sorted().map(p => p.category));
-        return (['all', 'cloud', 'devops', 'web', 'ai', 'other'] as Filter[])
-            .filter(f => f === 'all' || cats.has(f as Project['category']))
-            .map(key => ({ key, i18n: 'PROJECTS_SECTION.FILTER.' + key.toUpperCase() }));
-    });
+    /** real screenshots, by project id */
+    readonly shots: Record<string, { src: string; alt: string; w: number; h: number } | undefined> = {
+        'devops_gitops_platform': { src: 'assets/images/argocd.webp', alt: 'PROJECTS.DEVOPS_GITOPS.SHOT_ALT', w: 1219, h: 727 }
+    };
 
-    active = signal<Filter>('all');
-    selectedId = signal<string | null>(null);
-    paused = signal(false);
-
-    visible = computed(() => {
-        const f = this.active();
-        return f === 'all' ? this.sorted() : this.sorted().filter(p => p.category === f);
-    });
-
-    current = computed(() => {
-        const list = this.visible();
-        return list.find(p => p.id === this.selectedId()) ?? list[0] ?? null;
-    });
-
-    /* line-carries-colour moment */
-    armed = signal(false);
-    running = signal(false);
+    selected = signal<Project | null>(null);
+    parts = ['PROBLEM', 'BUILT', 'RESULT'] as const;
 
     constructor() {
         const focus = inject(ProjectFocusService).focus;
         effect(() => {
-            const id = focus();
-            if (!id) return;
-            untracked(() => { this.active.set('all'); this.selectedId.set(id); });
+            const f = focus();
+            if (f) untracked(() => this.open(f.id));
         }, { allowSignalWrites: true });
-        if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            this.paused.set(true);
-        }
     }
 
-    ngAfterViewInit(): void {
-        const el = this.host.nativeElement.querySelector('section') as HTMLElement;
-        const still = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches;
-        if (!el || still || !('IntersectionObserver' in window)) return;
-
-        // arm only when the section starts below the fold, so it never hides what is on screen
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.6) return;
-        this.armed.set(true);
-        // any part in view runs it once, from above or below (a restored scroll lands mid-page)
-        const io = new IntersectionObserver(entries => {
-            if (entries.some(e => e.isIntersecting)) {
-                this.running.set(true);
-                io.disconnect();
-            }
-        }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
-        io.observe(el);
-        this.destroyRef.onDestroy(() => io.disconnect());
+    open(id: string): void {
+        this.selected.set(this.all().find(p => p.id === id) ?? null);
+        if (this.selected()) this.dlg.nativeElement.showModal();
     }
 
-    setFilter(f: Filter): void {
-        this.active.set(f);
-        this.selectedId.set(null);
-    }
-
-    select(id: string): void {
-        this.selectedId.set(id);
-    }
-
-    /** arrow keys move between tabs (vertical tablist) */
-    onListKey(e: KeyboardEvent): void {
-        const keys = ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'];
-        if (!keys.includes(e.key)) return;
-        e.preventDefault();
-        const list = this.visible();
-        const i = list.findIndex(p => p.id === this.current()?.id);
-        let n = i;
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % list.length;
-        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + list.length) % list.length;
-        if (e.key === 'Home') n = 0;
-        if (e.key === 'End') n = list.length - 1;
-        this.select(list[n].id);
-        setTimeout(() => (this.host.nativeElement.querySelector('#tab-' + list[n].id) as HTMLElement)?.focus());
+    /** the dialog's own box is filled by its content, so a click on it is a click outside */
+    onBackdrop(e: MouseEvent): void {
+        if (e.target === this.dlg.nativeElement) this.dlg.nativeElement.close();
     }
 
     flowFor(p: Project): string[] {
         return this.flows[p.id] || p.stack.slice(0, 4);
     }
 
-    caseKey(p: Project, part: 'PROBLEM' | 'BUILT' | 'RESULT'): string {
+    caseKey(p: Project, part: 'SHORT' | 'PROBLEM' | 'BUILT' | 'RESULT'): string {
         return `PROJECTS.${this.i18nKey[p.id] ?? ''}.${part}`;
-    }
-
-    trackId(_i: number, p: Project): string {
-        return p.id;
     }
 
     formatDate(dateStr: string): string {

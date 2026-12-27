@@ -1,30 +1,11 @@
 <div class="foot" *ngIf="profile$ | async as profile">
-    <div class="container">
-        <div class="foot-top">
-            <div class="foot-brand">
-                <a href="#top" class="brand"><span class="mark" aria-hidden="true"></span>{{ profile.name }}</a>
-                <p class="tagline">{{ 'FOOTER.TAGLINE' | translate }}</p>
-            </div>
-
-            <nav class="foot-nav" aria-label="Footer">
-                <a href="#projects">{{ 'NAV.PROJECTS' | translate }}</a>
-                <a href="#stack">{{ 'NAV.STACK' | translate }}</a>
-                <a href="#experience">{{ 'NAV.EXPERIENCE' | translate }}</a>
-            </nav>
-
-            <ul class="foot-links">
-                <li *ngIf="profile.social.github"><a [href]="profile.social.github" target="_blank" rel="noopener">GitHub</a></li>
-                <li *ngIf="profile.social.linkedin"><a [href]="profile.social.linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a [href]="profile.cvUrl" download>{{ 'CONTACT.CTA_CV' | translate }}</a></li>
-            </ul>
-        </div>
-
-        <p class="statement" aria-hidden="true">{{ profile.name }}</p>
-
-        <div class="foot-bottom">
-            <span>© {{ year }} {{ profile.name }}</span>
-            <app-language-switcher></app-language-switcher>
-            <span>{{ 'FOOTER.BUILT_WITH' | translate }}</span>
-        </div>
+    <div>
+        <b class="heading-condensed">{{ profile.name }}</b>
+        <p>{{ 'HERO.TAG' | translate }}</p>
     </div>
+    <ul>
+        <li *ngFor="let l of links"><a class="nav-link" [href]="'#' + l">{{ ('NAV.' + l.toUpperCase()) | translate }}</a></li>
+        <li><a class="nav-link" [href]="profile.cvUrl" download>{{ 'CONTACT.CTA_CV' | translate }}</a></li>
+    </ul>
 </div>
+<p class="legal label"><span>© {{ year }}</span><a class="nav-link" href="#top">{{ 'FOOTER.TOP' | translate }}</a></p>

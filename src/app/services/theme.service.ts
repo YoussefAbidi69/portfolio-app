@@ -1,8 +1,11 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
     isDark = signal(true);
+    name = computed<'dark' | 'light'>(() => this.isDark() ? 'dark' : 'light');
+    /** for the bands that contrast with the page */
+    other = computed<'dark' | 'light'>(() => this.isDark() ? 'light' : 'dark');
 
     constructor() {
         const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
