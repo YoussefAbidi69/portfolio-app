@@ -111,10 +111,10 @@
             "DESC": "Développement d'une application web autonome de gestion des visiteurs externes : intégration de lecteurs code-barres et RFID, traçabilité numérique, reporting PDF/CSV et dashboard d'administration."
         },
         "EXCELLIA": {
-            "ROLE": "Stagiaire en cloud engineering",
+            "ROLE": "Stagiaire DevOps & Cloud",
             "COMPANY": "Excellia",
-            "PERIOD": "Oct. 2026 — Fév. 2027",
-            "DESC": "Développement d'une plateforme cloud native avec Kubernetes, Azure et Docker."
+            "PERIOD": "Juin — Août 2026",
+            "DESC": "Développement d’une plateforme e-commerce cloud native sur Azure, avec pipelines CI/CD automatisés, déploiements GitOps, supervision et alertes."
         }
     },
     "PROJECTS_SECTION": {
