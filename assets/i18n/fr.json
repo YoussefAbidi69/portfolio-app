@@ -196,7 +196,7 @@
         "ECOMMERCE_GITOPS_AZURE": {
             "TITLE": "E-commerce DevOps & GitOps sur Azure",
             "DESC": "Développement d'une plateforme e-commerce native du cloud en utilisant les services Azure, avec des pipelines CI/CD automatisés, des déploiements GitOps et une surveillance et alerte complètes.",
-            "PROBLEM": "Huit microservices, PostgreSQL, MongoDB et Kafka devaient démarrer dans le bon ordre, et chaque kubectl apply manuel s’écartait de ce qui était dans git.",
+            "PROBLEM": "Sept microservices, PostgreSQL, MongoDB et Kafka devaient démarrer dans le bon ordre, et chaque kubectl apply manuel s’écartait de ce qui était dans git.",
             "BUILT": "Un dépôt GitOps lu par Argo CD en App of Apps : platform, data et app en sync waves. CloudNativePG avec PgBouncer, Kafka via Strimzi, MongoDB, Traefik et cert-manager sur un cluster kubeadm sur Azure. GitLab CI construit chaque image, la pousse et met à jour son tag avec Kustomize.",
             "RESULT": "Chaque commit sur main est réconcilié automatiquement dans le cluster. Data et app se réparent seules et suppriment ce qui a été retiré ; les namespaces et StorageClasses ne sont jamais supprimés par accident.",
             "SHORT": "E-commerce sur Azure"
